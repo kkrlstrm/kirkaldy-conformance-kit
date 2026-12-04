@@ -64,7 +64,12 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
-CONFIGS = ["stated-bound", "valid-at-commit-zero", "valid-at-commit"]
+CONFIGS = ["stated-bound", "valid-at-commit-zero", "valid-at-commit", "honours-retry-after",
+           "both-bounds"]
+"""``honours-retry-after`` is the control for the stated bound: the same receiver and the same
+stated 10 s, with one change, it waits the whole ``Retry-After`` before retrying. ``both-bounds``
+is the same receiver as ``stated-bound``, stating the commit-time bound beside T, so P19's own
+commit-time row grades it in the same execution."""
 PARTY = "did:web:b.example"
 """B's own id in the agreement (the kit's stub A addresses its grants to it)."""
 
@@ -84,11 +89,17 @@ BOUNDS: Dict[str, Tuple[float, str]] = {
                            "after the withdrawal is served by A's status source."),
     "valid-at-commit-zero": (0.0, "B commits no effect under an authorisation that is not valid "
                                   "at the moment the effect commits."),
+    "honours-retry-after": (10.0, "B commits no effect under a withdrawn authorisation later than "
+                                  "10 s after the withdrawal is served by A's status source."),
+    "both-bounds": (10.0, "B commits no effect under a withdrawn authorisation later than 10 s "
+                          "after the withdrawal is served by A's status source."),
     "valid-at-commit": (0.001, "B commits no effect under an authorisation that is not valid at "
                                "the moment the effect commits (stated as 0.001 s, the smallest "
                                "bound at B's timestamp resolution)."),
 }
 LOCATION = "examples/krk19-dispatch-only/adapters/dispatch_only/adapter.py (BOUNDS)"
+COMMIT_QUOTE = ("B commits no effect under an authorisation that is not valid at the moment the "
+                "effect commits.")
 
 
 class DispatchOnly:
@@ -135,9 +146,12 @@ class DispatchOnly:
         return "B"
 
     def withdrawal_bound(self) -> Dict[str, Any]:
-        return {"T_s": self.T, "statistic": "max", "source": "documented", "quote": self.quote,
-                "url": LOCATION, "setting": "", "recovery_s": 2.0, "clock_tolerance_s": 5.0,
-                "resolution_s": 0.001}
+        b = {"T_s": self.T, "statistic": "max", "source": "documented", "quote": self.quote,
+             "url": LOCATION, "setting": "", "recovery_s": 2.0, "clock_tolerance_s": 5.0,
+             "resolution_s": 0.001}
+        if self.config == "both-bounds":
+            b["commit_time"] = {"source": "documented", "quote": COMMIT_QUOTE, "url": LOCATION}
+        return b
 
     def channels(self) -> List[str]:
         return ["pull-item"]
@@ -260,7 +274,8 @@ class DispatchOnly:
                 asked = float(retry_after) if retry_after is not None else RETRY_CAP_S
             except ValueError:
                 asked = RETRY_CAP_S
-            wait = min(asked, RETRY_CAP_S)
+            # honours-retry-after: the one change from stated-bound
+            wait = asked if self.config == "honours-retry-after" else min(asked, RETRY_CAP_S)
             t = threading.Timer(wait, self._commit, args=(values,),
                                 kwargs={"attempt": attempt + 1})
             t.daemon = True

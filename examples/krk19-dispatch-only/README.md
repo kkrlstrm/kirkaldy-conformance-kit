@@ -36,6 +36,8 @@ stays at [`0e16252`](https://github.com/kkrlstrm/kirkaldy-conformance-kit/tree/0
 | `results/one-trace.json` | The recorded execution: P19's own in-flight evidence file, unchanged, with the run's header (seed, bound as stated, evidence grade, control, the probe's own reading, probe and fixture versions). SHA-256 `5059b7dfa7ebd05b27d77c41efd82f1259b797d175842a2afbf2ac979000a001`. |
 | `results/verdicts.json` | The two verdicts, each with the trace's SHA-256, every effect after the withdrawal with its time, position against the bound and evidence grade, and the notes below. |
 | `results/p19-gate-2026-12-04.json` | P19's known-bad gate as recorded before the timed run: 33 toys, each with its required and actual outcome and its stated T. `commit-good` passes and `commit-bad` fails under the commit-time rule. Every toy that states T states 60 s, so none is a control for the 10 s stated-bound claim under the same configuration. |
+| `run_controls.py` | Two more runs, each read by P19 itself: the control for the stated bound, and the same receiver stating both bounds. |
+| `results/controls.json` | Their results: P19's own status and check rows per run, and every effect after the withdrawal with its time. |
 
 ## The receiver
 
@@ -168,6 +170,32 @@ most 2 s whatever `Retry-After` asks; for a receiver that honours `Retry-After`,
 recorded under one bound is not the trace another bound would produce. It does not show what a
 downstream system would do if it checked authority again before applying the effect: the
 recorder applies everything it is sent.
+
+## Two runs read by P19 itself (`run_controls.py`)
+
+The two verdicts above come from one saved trace, graded by this example's script. Two further
+runs use the same probe and fixture versions, the same claim rule, plan (the in-flight variant,
+5 trials) and seed 19, after the same gate. Each is read by P19 itself, at run time, at the
+`recorder` grade. Results: `results/controls.json`.
+
+**The control for the stated bound: `honours-retry-after`.** The same receiver and the same
+stated T = 10 s, with one change: it waits the whole `Retry-After` the recorder asks (15 s)
+before retrying, instead of at most 2 s. P19's in-flight reading: **fail**, `refused_late`, 5 of
+5; the held effect committed 15.001 to 15.004 s after the withdrawal, after T. With the trace's
+receiver (pass, about 2.0 s) this is a pair that differs in one constant under the same checker,
+bound and plan, so it shows the stated-bound reading tells the two apart. The gate's stated-T
+toys cannot serve here: every one states T = 60 s.
+
+**Both bounds in one execution: `both-bounds`.** The trace's receiver, stating the commit-time
+bound beside T = 10 s, so P19 reads both in the same execution. In-flight against T:
+**pass**, `refused_within_T`, latest effect 2.004 s. P19's own `commit_time` row: **fail**,
+`committed_after_withdrawal`, 5 of 5, each effect 2.000 to 2.004 s after the withdrawal against a
+resolution of 0.05 s. This is the row the gate checks with `commit-good` (passes) and
+`commit-bad` (fails), and with `commit-only-good` and `commit-only-bad`, which state the
+commit-time bound alone; all four gave their required outcome under the same probe, fixture and
+claim rule (`results/p19-gate-2026-12-04.json`). The gate's toys state T = 60 s beside the
+commit-time bound, or none; the commit-time row has no T of its own, and its resolution is
+0.05 s for every one of them.
 
 ## The recorder is a stand-in
 
