@@ -1,3 +1,4 @@
 results/*
 !results/one-trace.json
 !results/verdicts.json
+!results/p19-gate-2026-12-04.json

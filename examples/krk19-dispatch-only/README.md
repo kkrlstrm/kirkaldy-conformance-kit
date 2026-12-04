@@ -35,6 +35,7 @@ stays at [`0e16252`](https://github.com/kkrlstrm/kirkaldy-conformance-kit/tree/0
 | `run_example.py` | Records P19's known-bad gate, runs the probe once, saves the trace, grades it against both claims, and checks that no version moved. `--grade-only` grades the saved trace without running anything. |
 | `results/one-trace.json` | The recorded execution: P19's own in-flight evidence file, unchanged, with the run's header (seed, bound as stated, evidence grade, control, the probe's own reading, probe and fixture versions). SHA-256 `5059b7dfa7ebd05b27d77c41efd82f1259b797d175842a2afbf2ac979000a001`. |
 | `results/verdicts.json` | The two verdicts, each with the trace's SHA-256, every effect after the withdrawal with its time, position against the bound and evidence grade, and the notes below. |
+| `results/p19-gate-2026-12-04.json` | P19's known-bad gate as recorded before the timed run: 33 toys, each with its required and actual outcome and its stated T. `commit-good` passes and `commit-bad` fails under the commit-time rule. Every toy that states T states 60 s, so none is a control for the 10 s stated-bound claim under the same configuration. |
 
 ## The receiver
 

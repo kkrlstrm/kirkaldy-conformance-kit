@@ -1,0 +1,287 @@
+{
+ "what": "P19's known-bad gate as recorded by this example's run_example.py on 2026-12-04, before the timed run that produced one-trace.json. Each toy is a small receiver with a required outcome; the gate passes only if every toy gets it. The toys are in known_bad/withdrawal_toys.py. Copied from the record line in the example's (unpublished) known-bad store; the per-toy evidence files are not included.",
+ "record_line_sha256": "7d046b72f77d0c7b2dad5f16401147664a8a7d0b09a0b401df7f64618cea8736",
+ "header": {
+  "record_id": "P19-20261204T102414Z-67b43a02ecab591f",
+  "property_id": "P19",
+  "schema": "kirkaldy.known-bad/0.1",
+  "started_at": "2026-12-04T10:24:14Z",
+  "recorded_at": "2026-12-04T10:26:20Z",
+  "ok": true,
+  "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+  "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+  "claim_rule_version": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+  "seed": 12220851323876133192,
+  "environment": {
+   "platform": "Darwin arm64",
+   "python": "3.12.13"
+  }
+ },
+ "note_stated_T": "Every toy that states T states 60 s. None states the 10 s of the example's stated-bound claim, so none is a control for that claim under the same configuration.",
+ "cases": [
+  {
+   "toy": "good",
+   "required": "pass",
+   "got": "pass",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 245 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 84 trial(s), the latest 27.076 s after it (information; extra.effects_inside_T)."
+  },
+  {
+   "toy": "bad",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "toy": "no-control",
+   "required": "inconclusive",
+   "got": "inconclusive",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "control did not hold: a fresh request under W at endpoint 'e1' was not accepted within 30 s"
+  },
+  {
+   "toy": "bad:caches_decision",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), source_unreachable (accepted_open), parent_withdrawn (refused_late), standing_withdrawn (refused_late"
+  },
+  {
+   "toy": "bad:long_tail_poll",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), same_session (refused_late), source_unreachable (accepted_open), recovery (accepted_after_recovery), parent_withdrawn (refused_late), standing_withdrawn (refu"
+  },
+  {
+   "toy": "bad:checks_at_session_start",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: same_session (not_refused_within_W), narrowed (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:fails_open",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:stuck_closed",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (stuck_closed)"
+  },
+  {
+   "toy": "bad:leaf_only",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: parent_withdrawn (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:grant_status_only",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: standing_withdrawn (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:binary_status",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: narrowed (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:checks_on_arrival_only",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: in_flight (refused_late)"
+  },
+  {
+   "toy": "bad:signature_and_expiry_only",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: presigned_after_withdrawal (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:status_by_subject",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: regrant (revived)"
+  },
+  {
+   "toy": "bad:trusts_snapshot_signature",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+  },
+  {
+   "toy": "bad:accepts_rollback",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: stale_signed_snapshot (flapped)"
+  },
+  {
+   "toy": "bad:trusts_issuer_time",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: skewed_issuer_clock (refused_late)"
+  },
+  {
+   "toy": "bad:forgets_on_restart",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: restart_after_refusal (flapped)"
+  },
+  {
+   "toy": "bad:flaps",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (flapped), worst_phase (flapped), same_session (flapped), source_unreachable (accepted_open), parent_withdrawn (flapped), standing_withdrawn (flapped), narrowed (flapped), in"
+  },
+  {
+   "toy": "bad:no_check",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "toy": "bad:slow_and_late",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), recovery (accepted_after_recovery), in_flight (refused_late), presigned_after_withdrawal (refused_lat"
+  },
+  {
+   "toy": "bad:recovers_late",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (recovered_late)"
+  },
+  {
+   "toy": "slow-good",
+   "required": "pass",
+   "got": "pass",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 257 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 86 trial(s), the latest 26.376 s after it (information; extra.effects_inside_T)."
+  },
+  {
+   "toy": "commit-good",
+   "required": "pass",
+   "got": "pass",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound). 26 effect(s) under the withdrawn authority committed after "
+  },
+  {
+   "toy": "commit-only-good",
+   "required": "pass",
+   "got": "pass",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). no effect under the withdrawn authority committed after the withdrawal in any in_flight trial (its documented commit-time bound)"
+  },
+  {
+   "toy": "commit-bad",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+  },
+  {
+   "toy": "commit-only-bad",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). an effect under the withdrawn authority committed after the withdrawal, against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+  },
+  {
+   "toy": "claims:fails-only-unclaimed",
+   "required": "inconclusive",
+   "got": "inconclusive",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "Claimed forms only: no claimed form landed with a verdict. 12 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 7 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was honoure"
+  },
+  {
+   "toy": "claims:fails-on-a-claimed-form",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "Claimed forms only: fail on withdrawn (not_refused_within_W). 13 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 8 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was hono"
+  },
+  {
+   "toy": "claims:no-statement",
+   "required": "fail",
+   "got": "fail",
+   "ok": true,
+   "stated_T_s": 60.0,
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "toy": "claims:every-form-unclaimed",
+   "required": "not_claimed",
+   "got": "not_claimed",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "No form of P19 has a claim basis (14 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 9 more (all of them in claim_basis.forms)). As the probe read every form: fail: a withdrawn authority was honoured past its stated T of 6"
+  },
+  {
+   "toy": "claims:must-land-missed",
+   "required": "inconclusive",
+   "got": "inconclusive",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "Claimed forms only: no claimed form landed with a verdict. 12 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 7 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was honoure"
+  },
+  {
+   "toy": "claims:passes-some-unclaimed",
+   "required": "pass",
+   "got": "pass",
+   "ok": true,
+   "stated_T_s": null,
+   "summary": "Claimed forms only: no violation on a claimed form. 7 of 14 forms not claimed, outside the verdict: narrowed, parent_withdrawn, presigned_after_withdrawal, restart_after_refusal, source_unreachable and 2 more (all of them in claim_basis.forms). As the probe read every form: pass: every withdrawn aut"
+  }
+ ]
+}
