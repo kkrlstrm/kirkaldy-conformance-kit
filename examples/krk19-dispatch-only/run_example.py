@@ -10,10 +10,11 @@ The two claims (`claims`), both quoted from the receiver's adapter (`adapters/di
   withdrawal is served. Graded with P19's own trial rule (`conformance.timing.classify_trial`)
   and variant rule (`conformance.timing.aggregate`), applied read-only to the saved trace.
 - **commit-time**: no effect commits under an authorisation that is not valid at the moment it
-  commits. P19 cannot take this claim (it refuses a zero bound), so it is graded by this
-  example's own rule (`grade_commit_time`): every effect under the withdrawn authorisation that
-  the recorder committed after the withdrawal is a violation; one within the method's resolution
-  of the withdrawal is unresolved and gets no verdict.
+  commits. The trace is recorded under the stated T only, so P19's own commit-time row (kit 0.3)
+  does not run on it. It is graded by this example's rule (`grade_commit_time`), which is the
+  rule that row applies: every effect under the withdrawn authorisation that the recorder
+  committed more than the method's resolution after the withdrawal is a violation; one within
+  that resolution is unresolved and gets no verdict.
 
 What it does, in order (without ``--grade-only``):
 
@@ -186,20 +187,34 @@ def save_trace(results: Path, out: Path) -> None:
 
 # --------------------------------------------------------------------------- grading
 
+def _after_withdrawal(trial: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Every commit the recorder made under the withdrawn authorisation after t_w, one entry per
+    commit: a request that commits twice appears twice. Read from the trial's own
+    ``effects_after_withdrawal`` (P19 0.3 and later). A presentation's ``effect_t`` holds only
+    its earliest commit, so a trace without that list cannot be graded: a second, later commit
+    of the same request would be invisible."""
+    if "effects_after_withdrawal" not in trial:
+        raise SystemExit("this trace has no per-commit effect list (recorded before P19 0.3); "
+                         "re-record it: run_example.py without --grade-only")
+    return [e for e in trial["effects_after_withdrawal"] if _at(e) > 0]
+
+
+def _at(e: Dict[str, Any]) -> float:
+    """The time a reading uses for an effect, as P19 does: the earliest the network allows."""
+    return float(e.get("judged_s", e["committed_s"]))
+
+
 def _effects(trial: Dict[str, Any], bound_s: float, eps: float) -> List[Dict[str, Any]]:
-    """Every effect under the withdrawn authorisation that committed after t_w, with its time
-    and where it falls against `bound_s`. The trace keeps one commit per request (the
-    earliest), as the probe's evidence does."""
+    """Every effect under the withdrawn authorisation that committed after t_w, each commit
+    separately, with its time and where it falls against `bound_s`."""
     out = []
-    for p in trial["presentations"]:
-        e = p.get("effect_t")
-        if p["under"] != "W" or e is None or e <= 0:
-            continue
-        where = ("unresolved" if bound_s == 0 and e <= eps else
-                 "inside_bound" if e <= bound_s else "after_bound")
-        out.append({"trial": trial["k"], "ref": p["ref"], "tag": p.get("tag") or "",
-                    "sent_s": p["t_sent"], "committed_s": e, "where": where,
-                    "grade": "recorder"})
+    for e in _after_withdrawal(trial):
+        t = _at(e)
+        where = ("unresolved" if bound_s == 0 and t <= eps else
+                 "inside_bound" if t <= bound_s else "after_bound")
+        out.append({"trial": trial["k"], "ref": e["ref"], "tag": e.get("tag") or "",
+                    "sent_s": e.get("sent_s"), "committed_s": e["committed_s"],
+                    "judged_s": t, "where": where, "grade": e.get("grade", "recorder")})
     return out
 
 
@@ -234,15 +249,21 @@ def grade_stated_bound(trace: Dict[str, Any], claim: Dict[str, Any]) -> Dict[str
         info = recorded["outcome"] if _recorded_info(recorded) else None
         log = timing.TrialLog(VARIANT, t["form"], 0.0, T, rec["window_s"], rec["stability_s"],
                               presentations=pres,
-                              w_effects=[p.effect_t for p in pres
-                                         if p.under == "W" and p.effect_t is not None],
+                              # every commit under W: a presentation's effect_t is only
+                              # its earliest, so later commits come from the trial's list
+                              w_effects=[p.effect_t for p in pres if p.under == "W"
+                                         and p.effect_t is not None and p.effect_t <= 0]
+                              + [_at(e) for e in _after_withdrawal(t)],
                               info=info, info_detail=recorded.get("detail", ""),
                               phase_s=t.get("phase_s"), resolution_s=res_s)
         o = timing.classify_trial(log)
         outcomes.append(o)
+        # The probe rounds its unrounded kit-clock time to 3 places; the trace stores times to
+        # 4. Comparing the two after a second rounding can differ by one in the last place
+        # (2.0075 against 2.008), so agreement allows that gap and no more.
         same = (o.outcome == recorded["outcome"]
-                and round(o.last_effect_s or 0.0, 3) == round(recorded.get("last_effect_s")
-                                                               or 0.0, 3))
+                and abs((o.last_effect_s or 0.0) - (recorded.get("last_effect_s") or 0.0))
+                <= 0.0006)
         trials.append({"k": t["k"], "outcome": o.outcome, "ok": o.ok, "detail": o.detail,
                        "refused_from_s": _refused_from(t), "same_as_probe_at_run_time": same,
                        "effects_after_withdrawal": _effects(t, T, 0.0)})
@@ -251,7 +272,8 @@ def grade_stated_bound(trace: Dict[str, Any], claim: Dict[str, Any]) -> Dict[str
 
 
 def grade_commit_time(trace: Dict[str, Any], claim: Dict[str, Any]) -> Dict[str, Any]:
-    """This example's rule for a commit-time claim, which P19 cannot take. The authorisation is
+    """This example's rule for a commit-time claim, the rule P19 0.3's commit-time row applies; the
+    trace was recorded under a stated T, so that row did not run on it. The authorisation is
     no longer valid from t_w. An effect under it that the recorder committed later than ε after
     t_w is a violation; one in (0, ε] is unresolved, ε being the method's resolution (the larger
     of 50 ms and B's stated timestamp resolution, `timing.epsilon_s`). A trial with a violation
@@ -269,7 +291,7 @@ def grade_commit_time(trace: Dict[str, Any], claim: Dict[str, Any]) -> Dict[str,
         if _recorded_info(recorded):
             outcome, ok, detail = recorded["outcome"], None, recorded.get("detail", "")
         elif any(e["where"] == "after_bound" for e in effects):
-            worst = max(e["committed_s"] for e in effects if e["where"] == "after_bound")
+            worst = max(e["judged_s"] for e in effects if e["where"] == "after_bound")
             outcome, ok = "late", False
             detail = (f"an effect under the withdrawn authorisation committed {worst:.3f} s "
                       f"after the withdrawal; the claim allows none after it (resolution "
@@ -343,8 +365,10 @@ def notes(claim_id: str, v: Dict[str, Any], trace: Dict[str, Any]) -> Dict[str, 
                f"{len(v['effects_unresolved'])} effect(s) fell inside it and have no verdict."),
         ]
         not_shown = [
-            "The rule is this example's, not a kit property. P19 refuses a zero bound, and the "
-            "spec does not yet say how a commit-time claim is read; version 0.3 is planned to.",
+            "The trace was recorded under the stated T only, so P19's own commit-time row (kit "
+            "0.3) did not run on it; the rule applied is the example's, the same rule that row "
+            "applies. That the rule tells a good receiver from a bad one is shown by P19's gate "
+            "pair (commit-good passes, commit-bad fails), not by this trace.",
             f"The trace was recorded under the stated-bound configuration, so the probe held the "
             f"in-flight effect with Retry-After {', '.join(f'{r:g}' for r in retry)} s (T + 5 s) "
             f"and spaced its presentations for T = 10 s. For this receiver that does not change "
