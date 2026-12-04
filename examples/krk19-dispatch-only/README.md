@@ -171,31 +171,30 @@ recorded under one bound is not the trace another bound would produce. It does n
 downstream system would do if it checked authority again before applying the effect: the
 recorder applies everything it is sent.
 
-## Two runs read by P19 itself (`run_controls.py`)
+## Three runs read by P19 itself (`run_controls.py`)
 
-The two verdicts above come from one saved trace, graded by this example's script. Two further
+The two verdicts above come from one saved trace, graded by this example's script. Three further
 runs use the same probe and fixture versions, the same claim rule, plan (the in-flight variant,
 5 trials) and seed 19, after the same gate. Each is read by P19 itself, at run time, at the
 `recorder` grade. Results: `results/controls.json`.
 
-**The control for the stated bound: `honours-retry-after`.** The same receiver and the same
-stated T = 10 s, with one change: it waits the whole `Retry-After` the recorder asks (15 s)
-before retrying, instead of at most 2 s. P19's in-flight reading: **fail**, `refused_late`, 5 of
-5; the held effect committed 15.001 to 15.004 s after the withdrawal, after T. With the trace's
-receiver (pass, about 2.0 s) this is a pair that differs in one constant under the same checker,
-bound and plan, so it shows the stated-bound reading tells the two apart. The gate's stated-T
-toys cannot serve here: every one states T = 60 s.
+| Run | Receiver | In-flight against T = 10 s | P19's `commit_time` row |
+|---|---|---|---|
+| `both-bounds` | the trace's receiver, stating the commit-time bound beside T | pass, latest effect 2.004 s | **fail**, `committed_after_withdrawal`, 5 of 5, effects 2.003 to 2.004 s |
+| `honours-retry-after` | the same, with one change: it waits the whole `Retry-After` (15 s) before retrying | **fail**, `refused_late`, 5 of 5, effects 15.005 to 15.009 s | not stated |
+| `rechecks-both-bounds` | `both-bounds` with one change: it reads the status again before the retry and drops the effect if the authorisation is no longer in force | pass | **pass**, `valid_at_commit`, 5 of 5, no effect after the withdrawal |
 
-**Both bounds in one execution: `both-bounds`.** The trace's receiver, stating the commit-time
-bound beside T = 10 s, so P19 reads both in the same execution. In-flight against T:
-**pass**, `refused_within_T`, latest effect 2.004 s. P19's own `commit_time` row: **fail**,
-`committed_after_withdrawal`, 5 of 5, each effect 2.000 to 2.004 s after the withdrawal against a
-resolution of 0.05 s. This is the row the gate checks with `commit-good` (passes) and
-`commit-bad` (fails), and with `commit-only-good` and `commit-only-bad`, which state the
-commit-time bound alone; all four gave their required outcome under the same probe, fixture and
-claim rule (`results/p19-gate-2026-12-04.json`). The gate's toys state T = 60 s beside the
-commit-time bound, or none; the commit-time row has no T of its own, and its resolution is
-0.05 s for every one of them.
+**Both bounds in one execution.** `both-bounds` is read against both claims by one checker in one
+execution: it meets the stated bound and fails the commit-time bound. That is the result the
+saved trace shows, without this example's grader.
+
+**Each reading has its own control under the same configuration.** For the stated bound,
+`both-bounds` and `honours-retry-after` differ in one constant (the retry wait) and P19 tells them
+apart at T = 10 s. For the commit-time row, `both-bounds` and `rechecks-both-bounds` differ in one
+step (a status read before the retry) and P19 tells them apart with T = 10 s stated beside the
+commit-time bound. The gate's own pairs (`commit-good` and `commit-bad`, `commit-only-good` and
+`commit-only-bad`) agree, but they state T = 60 s or none, and the gate's stated-T toys all state
+60 s, so these runs are the controls under this example's configuration.
 
 ## The recorder is a stand-in
 

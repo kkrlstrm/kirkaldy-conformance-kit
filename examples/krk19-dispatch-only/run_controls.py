@@ -11,6 +11,9 @@
   T = 10 s. P19 0.3 then reads both in the same execution: the in-flight variant against T, and
   its own ``commit_time`` row. That row is the one the gate's ``commit-good`` and ``commit-bad``
   toys are checked against.
+- **rechecks-both-bounds**: the control for the commit-time row. ``both-bounds`` with one change:
+  before the retry it reads the status again and drops the effect if the authorisation is no
+  longer in force. P19's ``commit_time`` row must pass.
 
 Each run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,
 after the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:
@@ -30,7 +33,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import run_example as ex  # noqa: E402
 
-RUNS = [("honours-retry-after", "control-honours-retry-after"), ("both-bounds", "both-bounds")]
+RUNS = [("honours-retry-after", "control-honours-retry-after"), ("both-bounds", "both-bounds"),
+        ("rechecks-both-bounds", "control-rechecks-both-bounds")]
 
 
 def read_run(results: Path, config: str, run_id: str) -> Dict[str, Any]:

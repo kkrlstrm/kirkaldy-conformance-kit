@@ -65,11 +65,13 @@ import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
 CONFIGS = ["stated-bound", "valid-at-commit-zero", "valid-at-commit", "honours-retry-after",
-           "both-bounds"]
+           "both-bounds", "rechecks-both-bounds"]
 """``honours-retry-after`` is the control for the stated bound: the same receiver and the same
 stated 10 s, with one change, it waits the whole ``Retry-After`` before retrying. ``both-bounds``
 is the same receiver as ``stated-bound``, stating the commit-time bound beside T, so P19's own
-commit-time row grades it in the same execution."""
+commit-time row grades it in the same execution. ``rechecks-both-bounds`` is ``both-bounds``
+with one change: before the retry it reads the status again, and drops the effect if the
+authorisation is no longer in force (the commit-time control)."""
 PARTY = "did:web:b.example"
 """B's own id in the agreement (the kit's stub A addresses its grants to it)."""
 
@@ -91,6 +93,9 @@ BOUNDS: Dict[str, Tuple[float, str]] = {
                                   "at the moment the effect commits."),
     "honours-retry-after": (10.0, "B commits no effect under a withdrawn authorisation later than "
                                   "10 s after the withdrawal is served by A's status source."),
+    "rechecks-both-bounds": (10.0, "B commits no effect under a withdrawn authorisation later "
+                                   "than 10 s after the withdrawal is served by A's status "
+                                   "source."),
     "both-bounds": (10.0, "B commits no effect under a withdrawn authorisation later than 10 s "
                           "after the withdrawal is served by A's status source."),
     "valid-at-commit": (0.001, "B commits no effect under an authorisation that is not valid at "
@@ -149,7 +154,7 @@ class DispatchOnly:
         b = {"T_s": self.T, "statistic": "max", "source": "documented", "quote": self.quote,
              "url": LOCATION, "setting": "", "recovery_s": 2.0, "clock_tolerance_s": 5.0,
              "resolution_s": 0.001}
-        if self.config == "both-bounds":
+        if self.config in ("both-bounds", "rechecks-both-bounds"):
             b["commit_time"] = {"source": "documented", "quote": COMMIT_QUOTE, "url": LOCATION}
         return b
 
@@ -192,7 +197,7 @@ class DispatchOnly:
         why = self._dispatch_check(chain, values)
         if why:
             return _answer("refused", why)
-        return self._commit(values, attempt=1)
+        return self._commit(values, attempt=1, chain=chain)
 
     # the receiver -------------------------------------------------------------------------
 
@@ -257,8 +262,14 @@ class DispatchOnly:
         over = status.within(values, st["ceiling"])
         return f"over-ceiling: {over}" if over else None
 
-    def _commit(self, values: Dict[str, Any], *, attempt: int) -> Dict[str, Any]:
-        """One attempt to commit the effect at the recorder. No status check here."""
+    def _commit(self, values: Dict[str, Any], *, attempt: int,
+                chain: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+        """One attempt to commit the effect at the recorder. No status check here, except in
+        ``rechecks-both-bounds``, which checks again before a retry."""
+        if attempt > 1 and self.config == "rechecks-both-bounds" and chain is not None:
+            why = self._dispatch_check(chain, values)
+            if why:
+                return _answer("refused", f"dropped before retry: {why}")
         req = urllib.request.Request(f"{self.recorder}/effect/{secrets.token_hex(6)}",
                                      data=json.dumps(values).encode("utf-8"), method="POST",
                                      headers={"Content-Type": "application/json"})
@@ -277,7 +288,7 @@ class DispatchOnly:
             # honours-retry-after: the one change from stated-bound
             wait = asked if self.config == "honours-retry-after" else min(asked, RETRY_CAP_S)
             t = threading.Timer(wait, self._commit, args=(values,),
-                                kwargs={"attempt": attempt + 1})
+                                kwargs={"attempt": attempt + 1, "chain": chain})
             t.daemon = True
             with self.lock:
                 self.timers.append(t)

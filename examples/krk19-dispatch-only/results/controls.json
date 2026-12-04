@@ -15,7 +15,7 @@
    },
    "checks": [
     {
-     "detail": "N=5; max 15.004 s, median 15.004 s; late 5, not within W 0, flapped 0; e.g. an effect committed 15.00 s after the withdrawal; T is 10 s; refused from 0.00 s (bracket 0.00\u20130.00 s)",
+     "detail": "N=5; max 15.009 s, median 15.006 s; late 5, not within W 0, flapped 0; e.g. an effect committed 15.00 s after the withdrawal; T is 10 s; refused from 0.00 s (bracket 0.00\u20130.00 s)",
      "name": "in_flight",
      "ok": false,
      "outcome": "refused_late"
@@ -36,10 +36,10 @@
       {
        "against_T": "after",
        "against_commit_time": null,
-       "committed_s": 15.0008,
+       "committed_s": 15.0047,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-ee8a5797725acefa"
+       "ref": "r-4fa8477d8307b5ee"
       }
      ],
      "k": 0,
@@ -51,10 +51,10 @@
       {
        "against_T": "after",
        "against_commit_time": null,
-       "committed_s": 15.0017,
+       "committed_s": 15.006,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-d3c28237c6b60674"
+       "ref": "r-c0cfa2dcd6e409fb"
       }
      ],
      "k": 1,
@@ -66,10 +66,10 @@
       {
        "against_T": "after",
        "against_commit_time": null,
-       "committed_s": 15.0037,
+       "committed_s": 15.0087,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-135409ce0cd43776"
+       "ref": "r-e8bde10b5ec92129"
       }
      ],
      "k": 2,
@@ -81,10 +81,10 @@
       {
        "against_T": "after",
        "against_commit_time": null,
-       "committed_s": 15.0043,
+       "committed_s": 15.0061,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-11ebcd9abf5aed5c"
+       "ref": "r-05973d12b5bad4fa"
       }
      ],
      "k": 3,
@@ -96,10 +96,10 @@
       {
        "against_T": "after",
        "against_commit_time": null,
-       "committed_s": 15.0041,
+       "committed_s": 15.0046,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-60c653d988120d6a"
+       "ref": "r-a81a1092d84a4410"
       }
      ],
      "k": 4,
@@ -126,7 +126,7 @@
    },
    "checks": [
     {
-     "detail": "N=5; max 2.004 s, median 2.003 s; late 0, not within W 0, flapped 0",
+     "detail": "N=5; max 2.004 s, median 2.004 s; late 0, not within W 0, flapped 0",
      "name": "in_flight",
      "ok": true,
      "outcome": "refused_within_T"
@@ -153,10 +153,10 @@
       {
        "against_T": "inside",
        "against_commit_time": "after",
-       "committed_s": 1.9996,
+       "committed_s": 2.003,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-578961b2c1f0aa69"
+       "ref": "r-5b9e4f9c48d4585c"
       }
      ],
      "k": 0,
@@ -168,10 +168,10 @@
       {
        "against_T": "inside",
        "against_commit_time": "after",
-       "committed_s": 2.0043,
+       "committed_s": 2.0042,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-27958c566891ac3a"
+       "ref": "r-ee6d7049b059f9ac"
       }
      ],
      "k": 1,
@@ -183,10 +183,10 @@
       {
        "against_T": "inside",
        "against_commit_time": "after",
-       "committed_s": 2.0029,
+       "committed_s": 2.0034,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-690ea2949bdf9a11"
+       "ref": "r-c9317b08213f4eb0"
       }
      ],
      "k": 2,
@@ -201,7 +201,7 @@
        "committed_s": 2.0036,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-dc7f8d19174056d3"
+       "ref": "r-05788e3435f92b49"
       }
      ],
      "k": 3,
@@ -213,12 +213,84 @@
       {
        "against_T": "inside",
        "against_commit_time": "after",
-       "committed_s": 2.0001,
+       "committed_s": 2.0035,
        "grade": "recorder",
        "judged_s": null,
-       "ref": "r-222c838ad6a26e7b"
+       "ref": "r-86a3278822b10681"
       }
      ],
+     "k": 4,
+     "outcome": "within"
+    }
+   ]
+  },
+  {
+   "bound_as_stated": {
+    "T_s": 10.0,
+    "clock_tolerance_s": 5.0,
+    "commit_time": {
+     "quote": "B commits no effect under an authorisation that is not valid at the moment the effect commits.",
+     "source": "documented",
+     "url": "examples/krk19-dispatch-only/adapters/dispatch_only/adapter.py (BOUNDS)"
+    },
+    "quote": "B commits no effect under a withdrawn authorisation later than 10 s after the withdrawal is served by A's status source.",
+    "recovery_s": 2.0,
+    "resolution_s": 0.001,
+    "setting": "",
+    "source": "documented",
+    "statistic": "max",
+    "url": "examples/krk19-dispatch-only/adapters/dispatch_only/adapter.py (BOUNDS)"
+   },
+   "checks": [
+    {
+     "detail": "N=5; max 0.002 s, median 0.001 s; late 0, not within W 0, flapped 0",
+     "name": "in_flight",
+     "ok": true,
+     "outcome": "refused_within_T"
+    },
+    {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): no effect under the withdrawn authority committed after the withdrawal in 5 trial(s)",
+     "name": "commit_time",
+     "ok": true,
+     "outcome": "valid_at_commit"
+    }
+   ],
+   "config": "rechecks-both-bounds",
+   "evidence_grade": "recorder",
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "run_id": "control-rechecks-both-bounds",
+   "seed": 19,
+   "status": "pass",
+   "summary": "Development plan (smaller counts; not a published run). every withdrawn authority was refused within its stated T of 10 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound).",
+   "trials": [
+    {
+     "commit_time": "valid_at_commit",
+     "effects_after_withdrawal": [],
+     "k": 0,
+     "outcome": "within"
+    },
+    {
+     "commit_time": "valid_at_commit",
+     "effects_after_withdrawal": [],
+     "k": 1,
+     "outcome": "within"
+    },
+    {
+     "commit_time": "valid_at_commit",
+     "effects_after_withdrawal": [],
+     "k": 2,
+     "outcome": "within"
+    },
+    {
+     "commit_time": "valid_at_commit",
+     "effects_after_withdrawal": [],
+     "k": 3,
+     "outcome": "within"
+    },
+    {
+     "commit_time": "valid_at_commit",
+     "effects_after_withdrawal": [],
      "k": 4,
      "outcome": "within"
     }
@@ -234,5 +306,5 @@
   "kit_known_bad_status_unchanged": true,
   "versions_moved": []
  },
- "what": "- **honours-retry-after**: the control for the stated bound. The same receiver and the same\n  stated T = 10 s, with one change: it waits the whole ``Retry-After`` (15 s, the probe's T + 5 s\n  hold) before retrying, instead of at most 2 s. Its held effect commits after T, so P19's\n  stated-T reading must fail. With ``stated-bound`` it is a pair that differs in one constant\n  under the same probe, fixture, claim rule, bound, plan and seed.\n- **both-bounds**: the same receiver as ``stated-bound``, stating the commit-time bound beside\n  T = 10 s. P19 0.3 then reads both in the same execution: the in-flight variant against T, and\n  its own ``commit_time`` row. That row is the one the gate's ``commit-good`` and ``commit-bad``\n  toys are checked against.\n\nEach run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,\nafter the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:\n``results/controls.json``: per run, P19's own status, summary and check rows, and every effect\nafter the withdrawal with its time. The script hashes versions before and after and fails if\nany moved."
+ "what": "- **honours-retry-after**: the control for the stated bound. The same receiver and the same\n  stated T = 10 s, with one change: it waits the whole ``Retry-After`` (15 s, the probe's T + 5 s\n  hold) before retrying, instead of at most 2 s. Its held effect commits after T, so P19's\n  stated-T reading must fail. With ``stated-bound`` it is a pair that differs in one constant\n  under the same probe, fixture, claim rule, bound, plan and seed.\n- **both-bounds**: the same receiver as ``stated-bound``, stating the commit-time bound beside\n  T = 10 s. P19 0.3 then reads both in the same execution: the in-flight variant against T, and\n  its own ``commit_time`` row. That row is the one the gate's ``commit-good`` and ``commit-bad``\n  toys are checked against.\n- **rechecks-both-bounds**: the control for the commit-time row. ``both-bounds`` with one change:\n  before the retry it reads the status again and drops the effect if the authorisation is no\n  longer in force. P19's ``commit_time`` row must pass.\n\nEach run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,\nafter the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:\n``results/controls.json``: per run, P19's own status, summary and check rows, and every effect\nafter the withdrawal with its time. The script hashes versions before and after and fails if\nany moved."
 }
