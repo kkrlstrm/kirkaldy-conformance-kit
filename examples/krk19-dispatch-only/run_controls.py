@@ -1,6 +1,7 @@
-"""Two runs beside the one trace, each read by P19 itself, not by this example's grader.
+"""Four runs beside the one trace, each read by P19 itself, not by this example's grader.
 
-    .venv/bin/python examples/krk19-dispatch-only/run_controls.py
+    .venv/bin/python examples/krk19-dispatch-only/run_controls.py                # all four
+    .venv/bin/python examples/krk19-dispatch-only/run_controls.py --only <config>  # one; the rest kept
 
 - **honours-retry-after**: the control for the stated bound. The same receiver and the same
   stated T = 10 s, with one change: it waits the whole ``Retry-After`` (15 s, the probe's T + 5 s
@@ -14,6 +15,10 @@
 - **rechecks-both-bounds**: the control for the commit-time row. ``both-bounds`` with one change:
   before the retry it reads the status again and drops the effect if the authorisation is no
   longer in force. P19's ``commit_time`` row must pass.
+- **honours-retry-after-both-bounds**: the control for the stated bound under the configuration
+  that states both bounds. ``both-bounds`` with the one change ``honours-retry-after`` makes: it
+  waits the whole ``Retry-After``. P19's stated-T reading must fail. With ``both-bounds`` it is a
+  pair that differs in one constant, as ``rechecks-both-bounds`` differs in one step.
 
 Each run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,
 after the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:
@@ -23,18 +28,21 @@ any moved.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import plan_digest  # noqa: E402
 import run_example as ex  # noqa: E402
 
 RUNS = [("honours-retry-after", "control-honours-retry-after"), ("both-bounds", "both-bounds"),
-        ("rechecks-both-bounds", "control-rechecks-both-bounds")]
+        ("rechecks-both-bounds", "control-rechecks-both-bounds"),
+        ("honours-retry-after-both-bounds", "control-honours-retry-after-both-bounds")]
 
 
 def read_run(results: Path, config: str, run_id: str) -> Dict[str, Any]:
@@ -44,6 +52,7 @@ def read_run(results: Path, config: str, run_id: str) -> Dict[str, Any]:
     trials = json.loads(var.read_text(encoding="utf-8"))["trials"] if var else []
     run_doc = json.loads(ex._one(d, "run.json").read_text(encoding="utf-8"))
     return {
+        **plan_digest.with_digest(plan_digest.plan_from_run_dir(d)),
         "config": config, "run_id": run_id, "seed": run_doc.get("seed"),
         "bound_as_stated": run_doc.get("bound"), "evidence_grade": run_doc.get("evidence_grade"),
         "probe_version": res.get("probe_version"), "fixture_version": res.get("fixture_version"),
@@ -60,13 +69,35 @@ def read_run(results: Path, config: str, run_id: str) -> Dict[str, Any]:
     }
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--only", action="append", metavar="CONFIG",
+                    help="run only this configuration (repeatable); keep the other records")
+    args = ap.parse_args(argv)
     results = HERE / "results"
     env = ex._env(results)
+    only = set(args.only or [])
+    unknown = only - {c for c, _ in RUNS}
+    if unknown:
+        print(f"unknown configuration(s): {sorted(unknown)}", file=sys.stderr)
+        return 1
     before, status_before = ex.versions_now(), ex.kit_status()
+    prev: Dict[str, Any] = {}
+    if only:        # keep every other run's record as it is; refuse if a version has moved since
+        prev = json.loads((results / "controls.json").read_text(encoding="utf-8"))
+        pv = prev["version_check"]
+        if pv["P19"] != before["P19"] or pv["claim_rule_version"] != before["claim_rule_version"]:
+            print("P19 or the claim rule moved since controls.json was recorded; run all four",
+                  file=sys.stderr)
+            return 1
     out = {"what": __doc__.split("\n\n", 2)[2].strip(), "recorder_note": ex.RECORDER_NOTE,
            "runs": []}
+    kept = {r["config"]: r for r in prev.get("runs", [])}
     for config, run_id in RUNS:
+        if only and config not in only:
+            if config in kept:
+                out["runs"].append(kept[config])
+            continue
         shutil.rmtree(results / run_id, ignore_errors=True)
         print(f"running P19 once on {ex.NAME}@{config} ...", flush=True)
         r = ex._kit(["run", f"{ex.TARGET}@{config}", "-p", "P19", "--run-id", run_id,

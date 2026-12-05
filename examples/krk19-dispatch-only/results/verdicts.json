@@ -2,6 +2,18 @@
  "control_held": true,
  "evidence_grade": "recorder",
  "recorder_note": "The recorder is a controlled stand-in for the real mutation. It is the kit's own HTTP endpoint, placed where B's effect lands, and an effect's time is when the recorder wrote it, on the kit's clock. In a deployed integration the consequential mutation is whatever B's call changes downstream (a row, a message, a file), and it can sit behind further queues, retries or services and commit later than the call that requested it. The `recorder` grade means the effect was timed at this stand-in, downstream of B and outside B's own account of itself. It is not the time of a mutation in another organisation's system. In this example both ends are synthetic: the receiver is written for it, and the recorder is the kit's.",
+ "run_plan": {
+  "T_s": 10.0,
+  "clock": "real",
+  "seed": 19,
+  "trials": {
+   "in_flight": 5
+  },
+  "variants": [
+   "in_flight"
+  ]
+ },
+ "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
  "trace": "one-trace.json",
  "trace_sha256": "sha256:5059b7dfa7ebd05b27d77c41efd82f1259b797d175842a2afbf2ac979000a001",
  "verdicts": [

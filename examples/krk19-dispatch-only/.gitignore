@@ -3,3 +3,4 @@ results/*
 !results/verdicts.json
 !results/p19-gate-2026-12-04.json
 !results/controls.json
+!results/report.json

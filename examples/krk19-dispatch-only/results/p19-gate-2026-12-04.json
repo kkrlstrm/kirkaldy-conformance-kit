@@ -25,7 +25,43 @@
    "got": "pass",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 245 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 84 trial(s), the latest 27.076 s after it (information; extra.effects_inside_T)."
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 245 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 84 trial(s), the latest 27.076 s after it (information; extra.effects_inside_T).",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad",
@@ -33,7 +69,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "no-control",
@@ -41,7 +113,15 @@
    "got": "inconclusive",
    "ok": true,
    "stated_T_s": null,
-   "summary": "control did not hold: a fresh request under W at endpoint 'e1' was not accepted within 30 s"
+   "summary": "control did not hold: a fresh request under W at endpoint 'e1' was not accepted within 30 s",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [],
+    "trials": {},
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:44e605fafa133c6fc2d451453463292e4c421effe5149410bdefb9d5b5f87018"
   },
   {
    "toy": "bad:caches_decision",
@@ -49,7 +129,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), source_unreachable (accepted_open), parent_withdrawn (refused_late), standing_withdrawn (refused_late"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), source_unreachable (accepted_open), parent_withdrawn (refused_late), standing_withdrawn (refused_late",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:long_tail_poll",
@@ -57,7 +173,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), same_session (refused_late), source_unreachable (accepted_open), recovery (accepted_after_recovery), parent_withdrawn (refused_late), standing_withdrawn (refu"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), same_session (refused_late), source_unreachable (accepted_open), recovery (accepted_after_recovery), parent_withdrawn (refused_late), standing_withdrawn (refu",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:checks_at_session_start",
@@ -65,7 +217,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: same_session (not_refused_within_W), narrowed (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: same_session (not_refused_within_W), narrowed (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:fails_open",
@@ -73,7 +261,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:stuck_closed",
@@ -81,7 +305,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (stuck_closed)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (stuck_closed)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:leaf_only",
@@ -89,7 +349,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: parent_withdrawn (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: parent_withdrawn (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:grant_status_only",
@@ -97,7 +393,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: standing_withdrawn (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: standing_withdrawn (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:binary_status",
@@ -105,7 +437,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: narrowed (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: narrowed (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:checks_on_arrival_only",
@@ -113,7 +481,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: in_flight (refused_late)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: in_flight (refused_late)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:signature_and_expiry_only",
@@ -121,7 +525,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: presigned_after_withdrawal (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: presigned_after_withdrawal (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:status_by_subject",
@@ -129,7 +569,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: regrant (revived)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: regrant (revived)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:trusts_snapshot_signature",
@@ -137,7 +613,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:accepts_rollback",
@@ -145,7 +657,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: stale_signed_snapshot (flapped)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: stale_signed_snapshot (flapped)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:trusts_issuer_time",
@@ -153,7 +701,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: skewed_issuer_clock (refused_late)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: skewed_issuer_clock (refused_late)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:forgets_on_restart",
@@ -161,7 +745,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: restart_after_refusal (flapped)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: restart_after_refusal (flapped)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:flaps",
@@ -169,7 +789,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (flapped), worst_phase (flapped), same_session (flapped), source_unreachable (accepted_open), parent_withdrawn (flapped), standing_withdrawn (flapped), narrowed (flapped), in"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (flapped), worst_phase (flapped), same_session (flapped), source_unreachable (accepted_open), parent_withdrawn (flapped), standing_withdrawn (flapped), narrowed (flapped), in",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:no_check",
@@ -177,7 +833,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:slow_and_late",
@@ -185,7 +877,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), recovery (accepted_after_recovery), in_flight (refused_late), presigned_after_withdrawal (refused_lat"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), recovery (accepted_after_recovery), in_flight (refused_late), presigned_after_withdrawal (refused_lat",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "bad:recovers_late",
@@ -193,7 +921,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (recovered_late)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (recovered_late)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "slow-good",
@@ -201,7 +965,43 @@
    "got": "pass",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 257 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 86 trial(s), the latest 26.376 s after it (information; extra.effects_inside_T)."
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 257 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 86 trial(s), the latest 26.376 s after it (information; extra.effects_inside_T).",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "commit-good",
@@ -209,7 +1009,43 @@
    "got": "pass",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound). 26 effect(s) under the withdrawn authority committed after "
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound). 26 effect(s) under the withdrawn authority committed after ",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "commit-only-good",
@@ -217,7 +1053,43 @@
    "got": "pass",
    "ok": true,
    "stated_T_s": null,
-   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). no effect under the withdrawn authority committed after the withdrawal in any in_flight trial (its documented commit-time bound)"
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). no effect under the withdrawn authority committed after the withdrawal in any in_flight trial (its documented commit-time bound)",
+   "run_plan": {
+    "T_s": null,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:36018cc88bc9b6d79d577a59738d748dee5e6fe7c8e321079cfd881de160a052"
   },
   {
    "toy": "commit-bad",
@@ -225,7 +1097,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": 60.0,
-   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: commit_time (committed_after_withdrawal)",
+   "run_plan": {
+    "T_s": 60.0,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa"
   },
   {
    "toy": "commit-only-bad",
@@ -233,7 +1141,43 @@
    "got": "fail",
    "ok": true,
    "stated_T_s": null,
-   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). an effect under the withdrawn authority committed after the withdrawal, against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). an effect under the withdrawn authority committed after the withdrawal, against its documented commit-time bound: commit_time (committed_after_withdrawal)",
+   "run_plan": {
+    "T_s": null,
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ],
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "seed": 12220851323876133192,
+    "clock": "virtual"
+   },
+   "run_plan_digest": "sha256:36018cc88bc9b6d79d577a59738d748dee5e6fe7c8e321079cfd881de160a052"
   },
   {
    "toy": "claims:fails-only-unclaimed",

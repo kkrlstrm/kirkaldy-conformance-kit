@@ -388,9 +388,13 @@ def grade(trace_path: Path) -> Dict[str, Any]:
     digest = _sha256(trace_path)
     trace = json.loads(trace_path.read_text(encoding="utf-8"))
     ctl = trace.get("control") or {}
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import plan_digest
     out = {"trace": trace_path.name, "trace_sha256": digest,
            "evidence_grade": trace["recorded"]["evidence_grade"],
-           "control_held": ctl.get("held"), "recorder_note": RECORDER_NOTE, "verdicts": []}
+           "control_held": ctl.get("held"), "recorder_note": RECORDER_NOTE, "verdicts": [],
+           **plan_digest.with_digest(plan_digest.plan_from_trace(trace))}
     for c in claims():
         if not ctl.get("held"):
             v = {"reading": "no_verdict", "ok": None, "trials": [],

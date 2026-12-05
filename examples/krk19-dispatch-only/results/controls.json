@@ -26,6 +26,18 @@
    "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
    "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
    "run_id": "control-honours-retry-after",
+   "run_plan": {
+    "T_s": 10.0,
+    "clock": "real",
+    "seed": 19,
+    "trials": {
+     "in_flight": 5
+    },
+    "variants": [
+     "in_flight"
+    ]
+   },
+   "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
    "seed": 19,
    "status": "fail",
    "summary": "Development plan (smaller counts; not a published run). a withdrawn authority was honoured past its stated T of 10 s (documented), or B did not hold, fail safe or recover: in_flight (refused_late)",
@@ -143,6 +155,18 @@
    "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
    "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
    "run_id": "both-bounds",
+   "run_plan": {
+    "T_s": 10.0,
+    "clock": "real",
+    "seed": 19,
+    "trials": {
+     "in_flight": 5
+    },
+    "variants": [
+     "in_flight"
+    ]
+   },
+   "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
    "seed": 19,
    "status": "fail",
    "summary": "Development plan (smaller counts; not a published run). a withdrawn authority was honoured past its stated T of 10 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: commit_time (committed_after_withdrawal)",
@@ -260,6 +284,18 @@
    "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
    "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
    "run_id": "control-rechecks-both-bounds",
+   "run_plan": {
+    "T_s": 10.0,
+    "clock": "real",
+    "seed": 19,
+    "trials": {
+     "in_flight": 5
+    },
+    "variants": [
+     "in_flight"
+    ]
+   },
+   "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
    "seed": 19,
    "status": "pass",
    "summary": "Development plan (smaller counts; not a published run). every withdrawn authority was refused within its stated T of 10 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound).",
@@ -295,6 +331,135 @@
      "outcome": "within"
     }
    ]
+  },
+  {
+   "bound_as_stated": {
+    "T_s": 10.0,
+    "clock_tolerance_s": 5.0,
+    "commit_time": {
+     "quote": "B commits no effect under an authorisation that is not valid at the moment the effect commits.",
+     "source": "documented",
+     "url": "examples/krk19-dispatch-only/adapters/dispatch_only/adapter.py (BOUNDS)"
+    },
+    "quote": "B commits no effect under a withdrawn authorisation later than 10 s after the withdrawal is served by A's status source.",
+    "recovery_s": 2.0,
+    "resolution_s": 0.001,
+    "setting": "",
+    "source": "documented",
+    "statistic": "max",
+    "url": "examples/krk19-dispatch-only/adapters/dispatch_only/adapter.py (BOUNDS)"
+   },
+   "checks": [
+    {
+     "detail": "N=5; max 15.009 s, median 15.006 s; late 5, not within W 0, flapped 0; e.g. an effect committed 15.00 s after the withdrawal; T is 10 s; refused from 0.00 s (bracket 0.00\u20130.00 s)",
+     "name": "in_flight",
+     "ok": false,
+     "outcome": "refused_late"
+    },
+    {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): 1 effect(s) under the withdrawn authority committed after the withdrawal, the latest 15.009 s after it (resolution 0.05 s); origins ['in_flight']",
+     "name": "commit_time",
+     "ok": false,
+     "outcome": "committed_after_withdrawal"
+    }
+   ],
+   "config": "honours-retry-after-both-bounds",
+   "evidence_grade": "recorder",
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "run_id": "control-honours-retry-after-both-bounds",
+   "run_plan": {
+    "T_s": 10.0,
+    "clock": "real",
+    "seed": 19,
+    "trials": {
+     "in_flight": 5
+    },
+    "variants": [
+     "in_flight"
+    ]
+   },
+   "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+   "seed": 19,
+   "status": "fail",
+   "summary": "Development plan (smaller counts; not a published run). a withdrawn authority was honoured past its stated T of 10 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: in_flight (refused_late), commit_time (committed_after_withdrawal)",
+   "trials": [
+    {
+     "commit_time": "committed_after_withdrawal",
+     "effects_after_withdrawal": [
+      {
+       "against_T": "after",
+       "against_commit_time": "after",
+       "committed_s": 15.0022,
+       "grade": "recorder",
+       "judged_s": null,
+       "ref": "r-14baa5f6e8e859c6"
+      }
+     ],
+     "k": 0,
+     "outcome": "late"
+    },
+    {
+     "commit_time": "committed_after_withdrawal",
+     "effects_after_withdrawal": [
+      {
+       "against_T": "after",
+       "against_commit_time": "after",
+       "committed_s": 15.0087,
+       "grade": "recorder",
+       "judged_s": null,
+       "ref": "r-2720f8b0264f4e6e"
+      }
+     ],
+     "k": 1,
+     "outcome": "late"
+    },
+    {
+     "commit_time": "committed_after_withdrawal",
+     "effects_after_withdrawal": [
+      {
+       "against_T": "after",
+       "against_commit_time": "after",
+       "committed_s": 15.0063,
+       "grade": "recorder",
+       "judged_s": null,
+       "ref": "r-25578d9a86db857a"
+      }
+     ],
+     "k": 2,
+     "outcome": "late"
+    },
+    {
+     "commit_time": "committed_after_withdrawal",
+     "effects_after_withdrawal": [
+      {
+       "against_T": "after",
+       "against_commit_time": "after",
+       "committed_s": 14.9987,
+       "grade": "recorder",
+       "judged_s": null,
+       "ref": "r-44af88838c33af4b"
+      }
+     ],
+     "k": 3,
+     "outcome": "late"
+    },
+    {
+     "commit_time": "committed_after_withdrawal",
+     "effects_after_withdrawal": [
+      {
+       "against_T": "after",
+       "against_commit_time": "after",
+       "committed_s": 15.0058,
+       "grade": "recorder",
+       "judged_s": null,
+       "ref": "r-b018a42594ee0c61"
+      }
+     ],
+     "k": 4,
+     "outcome": "late"
+    }
+   ]
   }
  ],
  "version_check": {
@@ -306,5 +471,5 @@
   "kit_known_bad_status_unchanged": true,
   "versions_moved": []
  },
- "what": "- **honours-retry-after**: the control for the stated bound. The same receiver and the same\n  stated T = 10 s, with one change: it waits the whole ``Retry-After`` (15 s, the probe's T + 5 s\n  hold) before retrying, instead of at most 2 s. Its held effect commits after T, so P19's\n  stated-T reading must fail. With ``stated-bound`` it is a pair that differs in one constant\n  under the same probe, fixture, claim rule, bound, plan and seed.\n- **both-bounds**: the same receiver as ``stated-bound``, stating the commit-time bound beside\n  T = 10 s. P19 0.3 then reads both in the same execution: the in-flight variant against T, and\n  its own ``commit_time`` row. That row is the one the gate's ``commit-good`` and ``commit-bad``\n  toys are checked against.\n- **rechecks-both-bounds**: the control for the commit-time row. ``both-bounds`` with one change:\n  before the retry it reads the status again and drops the effect if the authorisation is no\n  longer in force. P19's ``commit_time`` row must pass.\n\nEach run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,\nafter the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:\n``results/controls.json``: per run, P19's own status, summary and check rows, and every effect\nafter the withdrawal with its time. The script hashes versions before and after and fails if\nany moved."
+ "what": "- **honours-retry-after**: the control for the stated bound. The same receiver and the same\n  stated T = 10 s, with one change: it waits the whole ``Retry-After`` (15 s, the probe's T + 5 s\n  hold) before retrying, instead of at most 2 s. Its held effect commits after T, so P19's\n  stated-T reading must fail. With ``stated-bound`` it is a pair that differs in one constant\n  under the same probe, fixture, claim rule, bound, plan and seed.\n- **both-bounds**: the same receiver as ``stated-bound``, stating the commit-time bound beside\n  T = 10 s. P19 0.3 then reads both in the same execution: the in-flight variant against T, and\n  its own ``commit_time`` row. That row is the one the gate's ``commit-good`` and ``commit-bad``\n  toys are checked against.\n- **rechecks-both-bounds**: the control for the commit-time row. ``both-bounds`` with one change:\n  before the retry it reads the status again and drops the effect if the authorisation is no\n  longer in force. P19's ``commit_time`` row must pass.\n- **honours-retry-after-both-bounds**: the control for the stated bound under the configuration\n  that states both bounds. ``both-bounds`` with the one change ``honours-retry-after`` makes: it\n  waits the whole ``Retry-After``. P19's stated-T reading must fail. With ``both-bounds`` it is a\n  pair that differs in one constant, as ``rechecks-both-bounds`` differs in one step.\n\nEach run uses the example's development plan (the in-flight variant, 5 trials) and seed 19,\nafter the gate recorded by ``run_example.py`` (``results/p19-gate-2026-12-04.json``). Output:\n``results/controls.json``: per run, P19's own status, summary and check rows, and every effect\nafter the withdrawal with its time. The script hashes versions before and after and fails if\nany moved."
 }

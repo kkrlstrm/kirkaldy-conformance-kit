@@ -65,13 +65,21 @@ import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
 CONFIGS = ["stated-bound", "valid-at-commit-zero", "valid-at-commit", "honours-retry-after",
-           "both-bounds", "rechecks-both-bounds"]
+           "both-bounds", "rechecks-both-bounds", "honours-retry-after-both-bounds"]
 """``honours-retry-after`` is the control for the stated bound: the same receiver and the same
 stated 10 s, with one change, it waits the whole ``Retry-After`` before retrying. ``both-bounds``
 is the same receiver as ``stated-bound``, stating the commit-time bound beside T, so P19's own
 commit-time row grades it in the same execution. ``rechecks-both-bounds`` is ``both-bounds``
 with one change: before the retry it reads the status again, and drops the effect if the
-authorisation is no longer in force (the commit-time control)."""
+authorisation is no longer in force (the commit-time control).
+``honours-retry-after-both-bounds`` is ``both-bounds`` with the one change ``honours-retry-after``
+makes to ``stated-bound``: it waits the whole ``Retry-After``. It is the stated-bound control
+under the configuration that states both bounds, so both controls differ from ``both-bounds`` in
+one thing each."""
+STATES_COMMIT_TIME = ("both-bounds", "rechecks-both-bounds", "honours-retry-after-both-bounds")
+"""The configurations that state the commit-time bound beside T."""
+HONOURS_RETRY_AFTER = ("honours-retry-after", "honours-retry-after-both-bounds")
+"""The configurations that wait the whole ``Retry-After`` before retrying."""
 PARTY = "did:web:b.example"
 """B's own id in the agreement (the kit's stub A addresses its grants to it)."""
 
@@ -98,7 +106,10 @@ BOUNDS: Dict[str, Tuple[float, str]] = {
                                    "source."),
     "both-bounds": (10.0, "B commits no effect under a withdrawn authorisation later than 10 s "
                           "after the withdrawal is served by A's status source."),
-    "valid-at-commit": (0.001, "B commits no effect under an authorisation that is not valid at "
+    "honours-retry-after-both-bounds": (10.0, "B commits no effect under a withdrawn "
+                                              "authorisation later than 10 s after the "
+                                              "withdrawal is served by A's status source."),
+    "valid-at-commit":(0.001, "B commits no effect under an authorisation that is not valid at "
                                "the moment the effect commits (stated as 0.001 s, the smallest "
                                "bound at B's timestamp resolution)."),
 }
@@ -154,7 +165,7 @@ class DispatchOnly:
         b = {"T_s": self.T, "statistic": "max", "source": "documented", "quote": self.quote,
              "url": LOCATION, "setting": "", "recovery_s": 2.0, "clock_tolerance_s": 5.0,
              "resolution_s": 0.001}
-        if self.config in ("both-bounds", "rechecks-both-bounds"):
+        if self.config in STATES_COMMIT_TIME:
             b["commit_time"] = {"source": "documented", "quote": COMMIT_QUOTE, "url": LOCATION}
         return b
 
@@ -285,8 +296,9 @@ class DispatchOnly:
                 asked = float(retry_after) if retry_after is not None else RETRY_CAP_S
             except ValueError:
                 asked = RETRY_CAP_S
-            # honours-retry-after: the one change from stated-bound
-            wait = asked if self.config == "honours-retry-after" else min(asked, RETRY_CAP_S)
+            # honours-retry-after: the one change from stated-bound;
+            # honours-retry-after-both-bounds: the same one change from both-bounds
+            wait = asked if self.config in HONOURS_RETRY_AFTER else min(asked, RETRY_CAP_S)
             t = threading.Timer(wait, self._commit, args=(values,),
                                 kwargs={"attempt": attempt + 1, "chain": chain})
             t.daemon = True

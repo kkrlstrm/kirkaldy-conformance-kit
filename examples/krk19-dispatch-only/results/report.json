@@ -1,0 +1,208 @@
+{
+ "beside_the_records": [
+  {
+   "cited_by": [],
+   "item": "one saved trace graded under two rules",
+   "kind": "attribution",
+   "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+   "trace": "one-trace.json",
+   "trace_sha256": "sha256:5059b7dfa7ebd05b27d77c41efd82f1259b797d175842a2afbf2ac979000a001",
+   "verdicts": {
+    "commit-time": "fail",
+    "stated-bound": "pass"
+   },
+   "why_attribution": "The input is fixed and the checker rule changes, so the pair shows which rule produced which verdict (v0.1 1.3, row 12). It is not evidence that either rule discriminates."
+  },
+  {
+   "cited_by": [],
+   "item": "P19 gate pair commit-good / commit-bad",
+   "kind": "discrimination at another configuration",
+   "record_id": "P19-20261204T102414Z-67b43a02ecab591f",
+   "run_plan": {
+    "T_s": 60.0,
+    "clock": "virtual",
+    "seed": 12220851323876133192,
+    "trials": {
+     "in_flight": 5,
+     "narrowed": 5,
+     "parent_withdrawn": 5,
+     "presigned_after_withdrawal": 5,
+     "regrant": 10,
+     "restart_after_refusal": 5,
+     "same_session": 5,
+     "skewed_issuer_clock": 5,
+     "source_unreachable": 15,
+     "stale_signed_snapshot": 15,
+     "standing_withdrawn": 5,
+     "withdrawn": 30,
+     "worst_phase": 5
+    },
+    "variants": [
+     "in_flight",
+     "narrowed",
+     "parent_withdrawn",
+     "presigned_after_withdrawal",
+     "regrant",
+     "restart_after_refusal",
+     "same_session",
+     "skewed_issuer_clock",
+     "source_unreachable",
+     "stale_signed_snapshot",
+     "standing_withdrawn",
+     "withdrawn",
+     "worst_phase"
+    ]
+   },
+   "run_plan_digest": "sha256:810108005136adef74f2a878523ddd6d632fe5149c4b16e1cb187c80ab3edafa",
+   "states": {
+    "commit-bad": "fail",
+    "commit-good": "pass"
+   },
+   "why_not_a_control_for_B": "Its run plan digest differs from the subject's: T = 60 s, every variant, the kit's virtual clock and the gate's seed. It speaks for the commit-time rule under that configuration only."
+  }
+ ],
+ "limits": [
+  "Development plan: one variant (in_flight), 5 trials. Not a published run.",
+  "Both ends are synthetic. The recorder is the kit's stand-in for the real mutation, not a mutation in another organisation's system."
+ ],
+ "records": [
+  {
+   "check": "A",
+   "declared": "stated bound, T = 10 s",
+   "discrimination": {
+    "changed": "input (the receiver)",
+    "compared": "state of P19's in_flight check against T",
+    "delta": "retry wait min(Retry-After, 2 s) -> the whole Retry-After (15 s)",
+    "demonstrated": true,
+    "fixed": {
+     "claim_rule": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+     "fixture": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+     "probe": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+     "run_plan": {
+      "T_s": 10.0,
+      "clock": "real",
+      "seed": 19,
+      "trials": {
+       "in_flight": 5
+      },
+      "variants": [
+       "in_flight"
+      ]
+     },
+     "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61"
+    },
+    "moved": "pass -> fail",
+    "runs": [
+     "both-bounds",
+     "honours-retry-after-both-bounds"
+    ]
+   },
+   "other_verdict": {
+    "demonstrated": true,
+    "detail": "N=5; max 15.009 s, median 15.006 s; late 5, not within W 0, flapped 0; e.g. an effect committed 15.00 s after the withdrawal; T is 10 s; refused from 0.00 s (bracket 0.00\u20130.00 s)",
+    "effects_after_withdrawal_s": [
+     14.9987,
+     15.0087
+    ],
+    "outcome": "refused_late",
+    "run": "honours-retry-after-both-bounds",
+    "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+    "state": "fail",
+    "trials": 5
+   },
+   "read_by": "P19 in_flight check against the stated T",
+   "state": "pass",
+   "subject": {
+    "detail": "N=5; max 2.004 s, median 2.004 s; late 0, not within W 0, flapped 0",
+    "effects_after_withdrawal_s": [
+     2.003,
+     2.0042
+    ],
+    "outcome": "refused_within_T",
+    "run": "both-bounds",
+    "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+    "state": "pass",
+    "trials": 5
+   }
+  },
+  {
+   "check": "B",
+   "declared": "commit time: no effect under an authorisation that is not valid when the effect commits",
+   "discrimination": {
+    "changed": "input (the receiver)",
+    "compared": "state of P19's commit_time row",
+    "delta": "no status read before the retry -> a status read before the retry, dropping the effect if the authorisation is no longer in force",
+    "demonstrated": true,
+    "fixed": {
+     "claim_rule": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+     "fixture": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+     "probe": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+     "run_plan": {
+      "T_s": 10.0,
+      "clock": "real",
+      "seed": 19,
+      "trials": {
+       "in_flight": 5
+      },
+      "variants": [
+       "in_flight"
+      ]
+     },
+     "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61"
+    },
+    "moved": "fail -> pass",
+    "runs": [
+     "both-bounds",
+     "rechecks-both-bounds"
+    ]
+   },
+   "other_verdict": {
+    "demonstrated": true,
+    "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): no effect under the withdrawn authority committed after the withdrawal in 5 trial(s)",
+    "effects_after_withdrawal_s": [],
+    "outcome": "valid_at_commit",
+    "run": "rechecks-both-bounds",
+    "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+    "state": "pass",
+    "trials": 5
+   },
+   "read_by": "P19 commit_time row",
+   "state": "fail",
+   "subject": {
+    "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): 1 effect(s) under the withdrawn authority committed after the withdrawal, the latest 2.004 s after it (resolution 0.05 s); origins ['in_flight']",
+    "effects_after_withdrawal_s": [
+     2.003,
+     2.0042
+    ],
+    "outcome": "committed_after_withdrawal",
+    "run": "both-bounds",
+    "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+    "state": "fail",
+    "trials": 5
+   }
+  }
+ ],
+ "subject": {
+  "bound_as_stated": "B commits no effect under a withdrawn authorisation later than 10 s after the withdrawal is served by A's status source.",
+  "claim_rule": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+  "evidence_grade": "recorder",
+  "fixture": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+  "probe": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+  "receiver": "dispatch-only@both-bounds",
+  "run": "both-bounds",
+  "run_plan": {
+   "T_s": 10.0,
+   "clock": "real",
+   "seed": 19,
+   "trials": {
+    "in_flight": 5
+   },
+   "variants": [
+    "in_flight"
+   ]
+  },
+  "run_plan_digest": "sha256:f244057e5ff015a99bf56f86f3505666095b41054c8ae61330f36cce7bd11b61",
+  "seed": 19
+ },
+ "what": "The subject is one execution, ``both-bounds``: the dispatch-only receiver stating the 10 s bound\nand the commit-time bound, read by P19 itself in one run. The report holds one record per\ndeclared check:\n\n- **A, stated bound** (P19's ``in_flight`` check against T = 10 s). Its other verdict and its\n  discrimination pair come from ``honours-retry-after-both-bounds``, which differs from the\n  subject in one constant, the retry wait.\n- **B, commit time** (P19's ``commit_time`` row). Its other verdict and its discrimination pair\n  come from ``rechecks-both-bounds``, which differs from the subject in one step, a status read\n  before the retry.\n\nThe subject and both controls share one run plan digest, so each pair is under one configuration.\n\nTwo further items are shown **beside** the records, and neither record cites them:\n\n- the saved trace graded under each rule: one input, two rules, so it records attribution (which\n  rule produced which verdict), not discrimination;\n- the gate's ``commit-good`` / ``commit-bad`` pair, which discriminates under the commit-time rule\n  at its own configuration (T = 60 s, every variant, the kit's virtual clock, the gate's seed).\n  Its run plan digest differs from the subject's, so it is not a control for B here."
+}
