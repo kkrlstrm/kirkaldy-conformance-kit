@@ -36,6 +36,37 @@ inconclusive. Results apply to the named configuration only.
 
 No test failed.
 
+## Implementation outcomes
+
+Later follow-ups covered different SDK versions and a separate commerce integration.
+
+- **Device sign-in stays on the intended Company's site.** Datalayer fixed the Python SDK's
+  sign-in URL validation in `v1.0.2` on November 24, 2026, the day Kai reported the finding
+  against `v1.0.1`. In Kai's local retest, `v1.0.2` rejected the reported links and still accepted
+  a valid subdomain link. [Merged fix](https://github.com/datalayer/personal-agent-protocol/pull/26) ·
+  [Release](https://github.com/datalayer/personal-agent-protocol/releases/tag/v1.0.2)
+- **A retry returns the first order, and a second approved purchase creates its own.** Daniel
+  at Scelto credited the third Kirkaldy test case with finding a bug in its WooCommerce
+  integration. Scelto reported that each separately approved purchase now gets a new operation
+  ID and a late retry still returns the first order. The test checks both the records created
+  and the order ID returned. Scelto reported the fix, and independent verification against its
+  integration is pending. [Kirkaldy test](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/103#issuecomment-7075549800) ·
+  [Scelto's confirmation](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/103#issuecomment-7082407016)
+- **Withdrawing an unused website approval when the shopper changes their mind.** For the
+  API equivalent, Scelto ran its WooCommerce order code with in-memory dependencies. Both
+  late-approval cases went from two orders to one after Scelto added withdrawal on replacement.
+  Separately, Teja's December 8 fork commit incorporates revision-specific withdrawal, changes
+  of terms and withdrawal received before a delayed approval. The website change is draft text
+  awaiting upstream review and an implementation test. [Scelto's counts](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/123#issuecomment-7505292524) ·
+  [Teja's draft](https://github.com/PCTEJA/personal-agent-protocol/commit/914f36515b13824b69797412584da006aeaae340) ·
+  [Poppy #123](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/123)
+
+The Company kit validator proposal and the User ID reset case remain open. The scope expansion
+issue closed with the decision left to each Company's existing OAuth practice.
+[Validator #103](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/103) ·
+[User ID reset #120](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/120) ·
+[Scope expansion #121](https://github.com/personal-agent-protocol/personal-agent-protocol/issues/121#issuecomment-7414029578)
+
 ## Coverage and proposed checks
 
 - [`coverage/operations-coverage.md`](coverage/operations-coverage.md): each Company-side
