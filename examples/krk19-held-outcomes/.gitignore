@@ -1,0 +1,6 @@
+results/*
+!results/*.trace.json
+!results/*.ledger.jsonl
+!results/fixture.json
+!results/p19-gate.json
+__pycache__/

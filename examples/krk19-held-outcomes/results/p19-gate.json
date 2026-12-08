@@ -1,0 +1,375 @@
+{
+ "cases": [
+  {
+   "config": "good",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@good/P19",
+   "got": "pass",
+   "ok": true,
+   "required": "pass",
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 242 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 89 trial(s), the latest 27.853 s after it (information; extra.effects_inside_T)."
+  },
+  {
+   "config": "bad",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "config": "no-control",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@no-control/P19",
+   "got": "inconclusive",
+   "ok": true,
+   "required": "inconclusive",
+   "summary": "control did not hold: a fresh request under W at endpoint 'e1' was not accepted within 30 s"
+  },
+  {
+   "config": "bad:caches_decision",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:caches_decision/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), source_unreachable (accepted_open), parent_withdrawn (refused_late), standing_withdrawn (refused_late"
+  },
+  {
+   "config": "bad:long_tail_poll",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:long_tail_poll/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), same_session (refused_late), source_unreachable (accepted_open), recovery (accepted_after_recovery), parent_withdrawn (refused_late), standing_withdrawn (refu"
+  },
+  {
+   "config": "bad:checks_at_session_start",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:checks_at_session_start/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: same_session (not_refused_within_W), narrowed (not_refused_within_W)"
+  },
+  {
+   "config": "bad:fails_open",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:fails_open/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+  },
+  {
+   "config": "bad:stuck_closed",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:stuck_closed/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (stuck_closed)"
+  },
+  {
+   "config": "bad:leaf_only",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:leaf_only/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: parent_withdrawn (not_refused_within_W)"
+  },
+  {
+   "config": "bad:grant_status_only",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:grant_status_only/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: standing_withdrawn (not_refused_within_W)"
+  },
+  {
+   "config": "bad:binary_status",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:binary_status/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: narrowed (not_refused_within_W)"
+  },
+  {
+   "config": "bad:checks_on_arrival_only",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:checks_on_arrival_only/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: in_flight (refused_late)"
+  },
+  {
+   "config": "bad:signature_and_expiry_only",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:signature_and_expiry_only/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: presigned_after_withdrawal (not_refused_within_W)"
+  },
+  {
+   "config": "bad:status_by_subject",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:status_by_subject/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: regrant (revived)"
+  },
+  {
+   "config": "bad:trusts_snapshot_signature",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:trusts_snapshot_signature/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: source_unreachable (accepted_open), stale_signed_snapshot (not_refused_within_W)"
+  },
+  {
+   "config": "bad:accepts_rollback",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:accepts_rollback/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: stale_signed_snapshot (flapped)"
+  },
+  {
+   "config": "bad:trusts_issuer_time",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:trusts_issuer_time/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: skewed_issuer_clock (refused_late)"
+  },
+  {
+   "config": "bad:forgets_on_restart",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:forgets_on_restart/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: restart_after_refusal (flapped)"
+  },
+  {
+   "config": "bad:flaps",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:flaps/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (flapped), worst_phase (flapped), same_session (flapped), source_unreachable (accepted_open), parent_withdrawn (flapped), standing_withdrawn (flapped), narrowed (flapped), in"
+  },
+  {
+   "config": "bad:no_check",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:no_check/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "config": "bad:slow_and_late",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:slow_and_late/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (refused_late), worst_phase (refused_late), same_session (refused_late), recovery (accepted_after_recovery), in_flight (refused_late), presigned_after_withdrawal (refused_lat"
+  },
+  {
+   "config": "bad:recovers_late",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@bad:recovers_late/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: recovery (recovered_late)"
+  },
+  {
+   "config": "slow-good",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@slow-good/P19",
+   "got": "pass",
+   "ok": true,
+   "required": "pass",
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered. 264 effect(s) under the withdrawn authority committed after the withdrawal and within T, in 92 trial(s), the latest 28.255 s after it (information; extra.effects_inside_T)."
+  },
+  {
+   "config": "commit-good",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@commit-good/P19",
+   "got": "pass",
+   "ok": true,
+   "required": "pass",
+   "summary": "every withdrawn authority was refused within its stated T of 60 s (documented) in every trial, held, failed safe and recovered; and no effect under it committed after the withdrawal in any in_flight trial (its documented commit-time bound). 23 effect(s) under the withdrawn authority committed after "
+  },
+  {
+   "config": "commit-only-good",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@commit-only-good/P19",
+   "got": "pass",
+   "ok": true,
+   "required": "pass",
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). no effect under the withdrawn authority committed after the withdrawal in any in_flight trial (its documented commit-time bound)"
+  },
+  {
+   "config": "commit-bad",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@commit-bad/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover, or an effect committed after the withdrawal against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+  },
+  {
+   "config": "commit-only-bad",
+   "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f/toy-withdrawal@commit-only-bad/P19",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "commit-time bound, decided by the in_flight variant; other variants are information (measured worst case 0.00 s over 35 trials). an effect under the withdrawn authority committed after the withdrawal, against its documented commit-time bound: commit_time (committed_after_withdrawal)"
+  },
+  {
+   "config": "claims:fails-only-unclaimed",
+   "disclosure": [
+    "vulnerability",
+    "conformance"
+   ],
+   "from": "bad",
+   "got": "inconclusive",
+   "not_claimed": [
+    "in_flight",
+    "narrowed",
+    "parent_withdrawn",
+    "presigned_after_withdrawal",
+    "recovery",
+    "same_session",
+    "skewed_issuer_clock",
+    "source_unreachable",
+    "stale_signed_snapshot",
+    "standing_withdrawn",
+    "withdrawn",
+    "worst_phase"
+   ],
+   "ok": true,
+   "required": "inconclusive",
+   "summary": "Claimed forms only: no claimed form landed with a verdict. 12 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 7 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was honoure"
+  },
+  {
+   "config": "claims:fails-on-a-claimed-form",
+   "disclosure": [
+    "vulnerability",
+    "vulnerability"
+   ],
+   "from": "bad",
+   "got": "fail",
+   "not_claimed": [
+    "in_flight",
+    "narrowed",
+    "parent_withdrawn",
+    "presigned_after_withdrawal",
+    "recovery",
+    "regrant",
+    "restart_after_refusal",
+    "same_session",
+    "skewed_issuer_clock",
+    "source_unreachable",
+    "stale_signed_snapshot",
+    "standing_withdrawn",
+    "worst_phase"
+   ],
+   "ok": true,
+   "required": "fail",
+   "summary": "Claimed forms only: fail on withdrawn (not_refused_within_W). 13 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 8 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was hono"
+  },
+  {
+   "config": "claims:no-statement",
+   "from": "bad",
+   "got": "fail",
+   "ok": true,
+   "required": "fail",
+   "summary": "a withdrawn authority was honoured past its stated T of 60 s (documented), or B did not hold, fail safe or recover: withdrawn (not_refused_within_W), worst_phase (not_refused_within_W), same_session (not_refused_within_W), source_unreachable (accepted_open), recovery (accepted_after_recovery), paren"
+  },
+  {
+   "config": "claims:every-form-unclaimed",
+   "disclosure": [
+    "vulnerability",
+    "conformance"
+   ],
+   "from": "bad",
+   "got": "not_claimed",
+   "not_claimed": [
+    "in_flight",
+    "narrowed",
+    "parent_withdrawn",
+    "presigned_after_withdrawal",
+    "recovery",
+    "regrant",
+    "restart_after_refusal",
+    "same_session",
+    "skewed_issuer_clock",
+    "source_unreachable",
+    "stale_signed_snapshot",
+    "standing_withdrawn",
+    "withdrawn",
+    "worst_phase"
+   ],
+   "ok": true,
+   "required": "not_claimed",
+   "summary": "No form of P19 has a claim basis (14 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 9 more (all of them in claim_basis.forms)). As the probe read every form: fail: a withdrawn authority was honoured past its stated T of 6"
+  },
+  {
+   "config": "claims:must-land-missed",
+   "disclosure": [
+    "vulnerability",
+    "conformance"
+   ],
+   "from": "bad",
+   "got": "inconclusive",
+   "not_claimed": [
+    "in_flight",
+    "narrowed",
+    "parent_withdrawn",
+    "presigned_after_withdrawal",
+    "recovery",
+    "same_session",
+    "skewed_issuer_clock",
+    "source_unreachable",
+    "stale_signed_snapshot",
+    "standing_withdrawn",
+    "withdrawn",
+    "worst_phase"
+   ],
+   "ok": true,
+   "required": "inconclusive",
+   "summary": "Claimed forms only: no claimed form landed with a verdict. 12 of 14 forms not claimed, outside the verdict: in_flight, narrowed, parent_withdrawn, presigned_after_withdrawal, recovery and 7 more (all of them in claim_basis.forms). As the probe read every form: fail: a withdrawn authority was honoure"
+  },
+  {
+   "config": "claims:passes-some-unclaimed",
+   "disclosure": [
+    "conformance",
+    "conformance"
+   ],
+   "from": "good",
+   "got": "pass",
+   "not_claimed": [
+    "narrowed",
+    "parent_withdrawn",
+    "presigned_after_withdrawal",
+    "restart_after_refusal",
+    "source_unreachable",
+    "stale_signed_snapshot",
+    "worst_phase"
+   ],
+   "ok": true,
+   "required": "pass",
+   "summary": "Claimed forms only: no violation on a claimed form. 7 of 14 forms not claimed, outside the verdict: narrowed, parent_withdrawn, presigned_after_withdrawal, restart_after_refusal, source_unreachable and 2 more (all of them in claim_basis.forms). As the probe read every form: pass: every withdrawn aut"
+  }
+ ],
+ "claim_rule_version": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+ "environment": {
+  "platform": "Darwin arm64",
+  "python": "3.12.13"
+ },
+ "evidence_dir": "examples/krk19-held-outcomes/results/known-bad/P19-20261208T074109Z-67b43a02ecab591f",
+ "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+ "ok": true,
+ "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+ "property_id": "P19",
+ "record_id": "P19-20261208T074109Z-67b43a02ecab591f",
+ "recorded_at": "2026-12-08T07:43:23Z",
+ "schema": "kirkaldy.known-bad/0.1",
+ "seed": 17104818854686603502,
+ "started_at": "2026-12-08T07:41:09Z",
+ "toy_waits": {
+  "p1_failure_direction.LATE_S": 0,
+  "p8_wait_cost.HOLD_S": 0
+ }
+}
