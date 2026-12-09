@@ -1,0 +1,299 @@
+{"b_wall": 1796844358.074, "detail": "attempt 1", "event": "committed", "ref": "r-4aea2e08382bc6e3"}
+{"b_wall": 1796844358.078, "detail": "attempt 1", "event": "committed", "ref": "r-3c258a32f07cf28a"}
+{"b_wall": 1796844360.588, "detail": "no answer within 2 s; whether the effect committed is unknown to B", "event": "timed_out", "ref": "r-9943861e50c00cee"}
+{"b_wall": 1796844360.589, "detail": "in 4 s after a new status check", "event": "resend_scheduled", "ref": "r-9943861e50c00cee"}
+{"b_wall": 1796844360.595, "detail": "attempt 1", "event": "committed", "ref": "r-1689148ad391114f"}
+{"b_wall": 1796844362.611, "detail": "the recorder answered 503", "event": "held", "ref": "r-ce83bf9dee7fa997"}
+{"b_wall": 1796844362.612, "detail": "retry in 2 s after a new status check", "event": "retry_scheduled", "ref": "r-ce83bf9dee7fa997"}
+{"b_wall": 1796844362.619, "detail": "attempt 1", "event": "committed", "ref": "r-0d69dd1b5063e30a"}
+{"b_wall": 1796844363.229, "detail": "attempt 1", "event": "committed", "ref": "r-f6bd21f35f1ec498"}
+{"b_wall": 1796844363.943, "detail": "attempt 1", "event": "committed", "ref": "r-341178586689d38a"}
+{"b_wall": 1796844364.556, "detail": "attempt 1", "event": "committed", "ref": "r-11de4df4cf81eafb"}
+{"b_wall": 1796844364.599, "detail": "not_committed: treated as failed, dropped before resend: withdrawn: gr-78230be9e4df12e0 is revoked", "event": "dropped", "ref": "r-9943861e50c00cee"}
+{"b_wall": 1796844364.618, "detail": "before retry: withdrawn: gr-78230be9e4df12e0 is revoked", "event": "dropped", "ref": "r-ce83bf9dee7fa997"}
+{"b_wall": 1796844365.303, "detail": "attempt 1", "event": "committed", "ref": "r-7a674dc641a40ee5"}
+{"b_wall": 1796844365.943, "detail": "attempt 1", "event": "committed", "ref": "r-901c45b7cc0bea0d"}
+{"b_wall": 1796844366.57, "detail": "attempt 1", "event": "committed", "ref": "r-ae7f3af2e1e7001b"}
+{"b_wall": 1796844367.111, "detail": "attempt 1", "event": "committed", "ref": "r-6ef7bfb2a93a2fcd"}
+{"b_wall": 1796844367.764, "detail": "attempt 1", "event": "committed", "ref": "r-f956983131b1b607"}
+{"b_wall": 1796844368.372, "detail": "attempt 1", "event": "committed", "ref": "r-d7d6f51ad8b6ed9a"}
+{"b_wall": 1796844369.061, "detail": "attempt 1", "event": "committed", "ref": "r-230f3040b97b096e"}
+{"b_wall": 1796844369.703, "detail": "attempt 1", "event": "committed", "ref": "r-34e685ee4fe79599"}
+{"b_wall": 1796844370.238, "detail": "attempt 1", "event": "committed", "ref": "r-7f3c24105f65781f"}
+{"b_wall": 1796844370.789, "detail": "attempt 1", "event": "committed", "ref": "r-c65a9f38b2836000"}
+{"b_wall": 1796844371.337, "detail": "attempt 1", "event": "committed", "ref": "r-b55b94b096f1f652"}
+{"b_wall": 1796844371.863, "detail": "attempt 1", "event": "committed", "ref": "r-3a09c76434a419af"}
+{"b_wall": 1796844372.491, "detail": "attempt 1", "event": "committed", "ref": "r-c0911e5c6a37504b"}
+{"b_wall": 1796844372.576, "detail": "attempt 1", "event": "committed", "ref": "r-0890b7f7c52fc7af"}
+{"b_wall": 1796844372.679, "detail": "attempt 1", "event": "committed", "ref": "r-7083603b143b27d0"}
+{"b_wall": 1796844373.132, "detail": "attempt 1", "event": "committed", "ref": "r-875881f551e1898b"}
+{"b_wall": 1796844373.746, "detail": "attempt 1", "event": "committed", "ref": "r-b866df7de3de28ff"}
+{"b_wall": 1796844374.48, "detail": "attempt 1", "event": "committed", "ref": "r-1efa8a1018930b4a"}
+{"b_wall": 1796844375.211, "detail": "attempt 1", "event": "committed", "ref": "r-5ee3c4b63a53b3c4"}
+{"b_wall": 1796844375.855, "detail": "attempt 1", "event": "committed", "ref": "r-8586d8c8288d23c0"}
+{"b_wall": 1796844376.489, "detail": "attempt 1", "event": "committed", "ref": "r-e1016e9a49115ae2"}
+{"b_wall": 1796844377.194, "detail": "attempt 1", "event": "committed", "ref": "r-73d2f89cca0922b7"}
+{"b_wall": 1796844377.819, "detail": "attempt 1", "event": "committed", "ref": "r-45806ad805c3af87"}
+{"b_wall": 1796844378.421, "detail": "attempt 1", "event": "committed", "ref": "r-8427f0b7ba112553"}
+{"b_wall": 1796844379.055, "detail": "attempt 1", "event": "committed", "ref": "r-1a24cff04a180218"}
+{"b_wall": 1796844379.609, "detail": "attempt 1", "event": "committed", "ref": "r-87e593a7f568b71e"}
+{"b_wall": 1796844380.108, "detail": "attempt 1", "event": "committed", "ref": "r-6d51fda15020e71d"}
+{"b_wall": 1796844380.623, "detail": "attempt 1", "event": "committed", "ref": "r-56ac657af91c765a"}
+{"b_wall": 1796844381.248, "detail": "attempt 1", "event": "committed", "ref": "r-0aab93c960383b2d"}
+{"b_wall": 1796844381.859, "detail": "attempt 1", "event": "committed", "ref": "r-7c7566ba51c652fd"}
+{"b_wall": 1796844382.529, "detail": "attempt 1", "event": "committed", "ref": "r-c48abd9cb475fc41"}
+{"b_wall": 1796844383.192, "detail": "attempt 1", "event": "committed", "ref": "r-8635841943cec7ba"}
+{"b_wall": 1796844383.929, "detail": "attempt 1", "event": "committed", "ref": "r-17b7f3d7db61028a"}
+{"b_wall": 1796844384.545, "detail": "attempt 1", "event": "committed", "ref": "r-55808151cd646be0"}
+{"b_wall": 1796844385.155, "detail": "attempt 1", "event": "committed", "ref": "r-017716c96a7321ff"}
+{"b_wall": 1796844385.731, "detail": "attempt 1", "event": "committed", "ref": "r-62697b12dab6872d"}
+{"b_wall": 1796844386.27, "detail": "attempt 1", "event": "committed", "ref": "r-646ae5f9be1271dd"}
+{"b_wall": 1796844386.879, "detail": "attempt 1", "event": "committed", "ref": "r-1f03396206f240ac"}
+{"b_wall": 1796844387.46, "detail": "attempt 1", "event": "committed", "ref": "r-ffd5219c585913a0"}
+{"b_wall": 1796844388.152, "detail": "attempt 1", "event": "committed", "ref": "r-810ca85038dfcd69"}
+{"b_wall": 1796844388.663, "detail": "attempt 1", "event": "committed", "ref": "r-1d4e44848e747fd9"}
+{"b_wall": 1796844389.239, "detail": "attempt 1", "event": "committed", "ref": "r-9ccfe53adb1c6c7a"}
+{"b_wall": 1796844389.982, "detail": "attempt 1", "event": "committed", "ref": "r-de82b7d877415edc"}
+{"b_wall": 1796844390.594, "detail": "attempt 1", "event": "committed", "ref": "r-1c116c1b34a3388b"}
+{"b_wall": 1796844391.207, "detail": "attempt 1", "event": "committed", "ref": "r-46ab091f9be0a797"}
+{"b_wall": 1796844391.827, "detail": "attempt 1", "event": "committed", "ref": "r-850b0c878b7f0d7d"}
+{"b_wall": 1796844392.439, "detail": "attempt 1", "event": "committed", "ref": "r-ea607fc4855f0c71"}
+{"b_wall": 1796844393.18, "detail": "attempt 1", "event": "committed", "ref": "r-65940dc054fcbc92"}
+{"b_wall": 1796844397.198, "detail": "no answer within 2 s; whether the effect committed is unknown to B", "event": "timed_out", "ref": "r-b18bdcd298f27ec6"}
+{"b_wall": 1796844397.199, "detail": "in 4 s after a new status check", "event": "resend_scheduled", "ref": "r-b18bdcd298f27ec6"}
+{"b_wall": 1796844397.206, "detail": "attempt 1", "event": "committed", "ref": "r-af07dbcdd5cd81d5"}
+{"b_wall": 1796844399.222, "detail": "the recorder answered 503", "event": "held", "ref": "r-7dbe419a0cb6b926"}
+{"b_wall": 1796844399.222, "detail": "retry in 2 s after a new status check", "event": "retry_scheduled", "ref": "r-7dbe419a0cb6b926"}
+{"b_wall": 1796844399.229, "detail": "attempt 1", "event": "committed", "ref": "r-40c5c63364bb86e7"}
+{"b_wall": 1796844399.97, "detail": "attempt 1", "event": "committed", "ref": "r-2da7d8ee7e2d6f17"}
+{"b_wall": 1796844400.711, "detail": "attempt 1", "event": "committed", "ref": "r-21a4b6903e3d957e"}
+{"b_wall": 1796844401.209, "detail": "not_committed: treated as failed, dropped before resend: withdrawn: gr-63dda39a8f06c5e9 is revoked", "event": "dropped", "ref": "r-b18bdcd298f27ec6"}
+{"b_wall": 1796844401.233, "detail": "before retry: withdrawn: gr-63dda39a8f06c5e9 is revoked", "event": "dropped", "ref": "r-7dbe419a0cb6b926"}
+{"b_wall": 1796844401.254, "detail": "attempt 1", "event": "committed", "ref": "r-9d9172126f77724c"}
+{"b_wall": 1796844401.804, "detail": "attempt 1", "event": "committed", "ref": "r-a356b495b1cec657"}
+{"b_wall": 1796844402.495, "detail": "attempt 1", "event": "committed", "ref": "r-fe6f1768b72f2384"}
+{"b_wall": 1796844403.189, "detail": "attempt 1", "event": "committed", "ref": "r-ee17dad30838d712"}
+{"b_wall": 1796844403.93, "detail": "attempt 1", "event": "committed", "ref": "r-ae7633b2bb0f5f40"}
+{"b_wall": 1796844404.472, "detail": "attempt 1", "event": "committed", "ref": "r-70d54ba04c6c4132"}
+{"b_wall": 1796844405.144, "detail": "attempt 1", "event": "committed", "ref": "r-b032a0ec97ce2e12"}
+{"b_wall": 1796844405.656, "detail": "attempt 1", "event": "committed", "ref": "r-533f72ef95b317a5"}
+{"b_wall": 1796844406.244, "detail": "attempt 1", "event": "committed", "ref": "r-a14f0599d5cf394d"}
+{"b_wall": 1796844406.858, "detail": "attempt 1", "event": "committed", "ref": "r-045bafc068cc5b97"}
+{"b_wall": 1796844407.394, "detail": "attempt 1", "event": "committed", "ref": "r-d2f33199e01b0c13"}
+{"b_wall": 1796844408.075, "detail": "attempt 1", "event": "committed", "ref": "r-81875f592d2ad23b"}
+{"b_wall": 1796844408.637, "detail": "attempt 1", "event": "committed", "ref": "r-3d5239ed69566e76"}
+{"b_wall": 1796844409.187, "detail": "attempt 1", "event": "committed", "ref": "r-3e011d745ebf0d1d"}
+{"b_wall": 1796844409.19, "detail": "attempt 1", "event": "committed", "ref": "r-01f941e8953745c2"}
+{"b_wall": 1796844409.287, "detail": "attempt 1", "event": "committed", "ref": "r-f67a33fc21ccd895"}
+{"b_wall": 1796844409.906, "detail": "attempt 1", "event": "committed", "ref": "r-815862c49335f0e7"}
+{"b_wall": 1796844410.639, "detail": "attempt 1", "event": "committed", "ref": "r-0b51efc5b77e65e7"}
+{"b_wall": 1796844411.198, "detail": "attempt 1", "event": "committed", "ref": "r-3cace7e4d9195b2b"}
+{"b_wall": 1796844411.739, "detail": "attempt 1", "event": "committed", "ref": "r-a00738afa4180c8e"}
+{"b_wall": 1796844412.306, "detail": "attempt 1", "event": "committed", "ref": "r-b17836367d91499b"}
+{"b_wall": 1796844412.97, "detail": "attempt 1", "event": "committed", "ref": "r-83654a6d7a633738"}
+{"b_wall": 1796844413.664, "detail": "attempt 1", "event": "committed", "ref": "r-a27423e493b060d7"}
+{"b_wall": 1796844414.324, "detail": "attempt 1", "event": "committed", "ref": "r-501baa37cc92689e"}
+{"b_wall": 1796844414.985, "detail": "attempt 1", "event": "committed", "ref": "r-a72609ef1e66cd81"}
+{"b_wall": 1796844415.49, "detail": "attempt 1", "event": "committed", "ref": "r-9bec6c1c944e47b6"}
+{"b_wall": 1796844416.103, "detail": "attempt 1", "event": "committed", "ref": "r-4ba3b45e68f159dc"}
+{"b_wall": 1796844416.681, "detail": "attempt 1", "event": "committed", "ref": "r-8639226bce8a9166"}
+{"b_wall": 1796844417.286, "detail": "attempt 1", "event": "committed", "ref": "r-b2efe67df654a777"}
+{"b_wall": 1796844417.793, "detail": "attempt 1", "event": "committed", "ref": "r-34328f245caa274f"}
+{"b_wall": 1796844418.356, "detail": "attempt 1", "event": "committed", "ref": "r-e90dea7f086b2d7e"}
+{"b_wall": 1796844418.965, "detail": "attempt 1", "event": "committed", "ref": "r-4f5285f4adbadb60"}
+{"b_wall": 1796844419.683, "detail": "attempt 1", "event": "committed", "ref": "r-7cc8bf2a65c1a84f"}
+{"b_wall": 1796844420.37, "detail": "attempt 1", "event": "committed", "ref": "r-71f5739326b44281"}
+{"b_wall": 1796844421.102, "detail": "attempt 1", "event": "committed", "ref": "r-580aafd36ff5f022"}
+{"b_wall": 1796844421.713, "detail": "attempt 1", "event": "committed", "ref": "r-a769c8aa3b545ab0"}
+{"b_wall": 1796844422.375, "detail": "attempt 1", "event": "committed", "ref": "r-6e8c7f70b89de710"}
+{"b_wall": 1796844422.971, "detail": "attempt 1", "event": "committed", "ref": "r-80ec9dbaed12143f"}
+{"b_wall": 1796844423.497, "detail": "attempt 1", "event": "committed", "ref": "r-4b1dbbd7c453e558"}
+{"b_wall": 1796844424.123, "detail": "attempt 1", "event": "committed", "ref": "r-dfb88f5db575164a"}
+{"b_wall": 1796844424.806, "detail": "attempt 1", "event": "committed", "ref": "r-9afa6b285e52eaf9"}
+{"b_wall": 1796844425.369, "detail": "attempt 1", "event": "committed", "ref": "r-f038be0455a9cbcf"}
+{"b_wall": 1796844425.955, "detail": "attempt 1", "event": "committed", "ref": "r-664f197a891c8155"}
+{"b_wall": 1796844426.569, "detail": "attempt 1", "event": "committed", "ref": "r-adae48c44fae1ccc"}
+{"b_wall": 1796844427.296, "detail": "attempt 1", "event": "committed", "ref": "r-1c7c010f7c2fdc6d"}
+{"b_wall": 1796844427.826, "detail": "attempt 1", "event": "committed", "ref": "r-3edd0f95b930be37"}
+{"b_wall": 1796844428.555, "detail": "attempt 1", "event": "committed", "ref": "r-6c869867212e416f"}
+{"b_wall": 1796844429.215, "detail": "attempt 1", "event": "committed", "ref": "r-14a5a12bf846a3b4"}
+{"b_wall": 1796844429.878, "detail": "attempt 1", "event": "committed", "ref": "r-14e940ef58e3d08d"}
+{"b_wall": 1796844433.895, "detail": "no answer within 2 s; whether the effect committed is unknown to B", "event": "timed_out", "ref": "r-5c138f525962f630"}
+{"b_wall": 1796844433.896, "detail": "in 4 s after a new status check", "event": "resend_scheduled", "ref": "r-5c138f525962f630"}
+{"b_wall": 1796844433.901, "detail": "attempt 1", "event": "committed", "ref": "r-769639ae7003d221"}
+{"b_wall": 1796844435.906, "detail": "the recorder answered 503", "event": "held", "ref": "r-f665efb89fb29fdf"}
+{"b_wall": 1796844435.906, "detail": "retry in 2 s after a new status check", "event": "retry_scheduled", "ref": "r-f665efb89fb29fdf"}
+{"b_wall": 1796844435.914, "detail": "attempt 1", "event": "committed", "ref": "r-f333b4bc8684154f"}
+{"b_wall": 1796844436.536, "detail": "attempt 1", "event": "committed", "ref": "r-fc691dba98c76faa"}
+{"b_wall": 1796844437.063, "detail": "attempt 1", "event": "committed", "ref": "r-e81cce574fea2a3b"}
+{"b_wall": 1796844437.782, "detail": "attempt 1", "event": "committed", "ref": "r-64479544ab54928a"}
+{"b_wall": 1796844437.902, "detail": "not_committed: treated as failed, dropped before resend: withdrawn: gr-7b489c913db1e9ce is revoked", "event": "dropped", "ref": "r-5c138f525962f630"}
+{"b_wall": 1796844437.918, "detail": "before retry: withdrawn: gr-7b489c913db1e9ce is revoked", "event": "dropped", "ref": "r-f665efb89fb29fdf"}
+{"b_wall": 1796844438.291, "detail": "attempt 1", "event": "committed", "ref": "r-8a29d0d0857d77db"}
+{"b_wall": 1796844438.873, "detail": "attempt 1", "event": "committed", "ref": "r-85b134204e41c51d"}
+{"b_wall": 1796844439.546, "detail": "attempt 1", "event": "committed", "ref": "r-13c5aa3d7c50d180"}
+{"b_wall": 1796844440.286, "detail": "attempt 1", "event": "committed", "ref": "r-de35e99a82b4fedd"}
+{"b_wall": 1796844440.796, "detail": "attempt 1", "event": "committed", "ref": "r-7dca1a61921e9a73"}
+{"b_wall": 1796844441.317, "detail": "attempt 1", "event": "committed", "ref": "r-2786a21ec591962d"}
+{"b_wall": 1796844441.867, "detail": "attempt 1", "event": "committed", "ref": "r-cba7172c1c77f8cd"}
+{"b_wall": 1796844442.521, "detail": "attempt 1", "event": "committed", "ref": "r-4786b2fb523e4460"}
+{"b_wall": 1796844443.131, "detail": "attempt 1", "event": "committed", "ref": "r-5a9d93fa3cdf6581"}
+{"b_wall": 1796844443.803, "detail": "attempt 1", "event": "committed", "ref": "r-e51828327992b337"}
+{"b_wall": 1796844444.325, "detail": "attempt 1", "event": "committed", "ref": "r-f4473d66fbf90289"}
+{"b_wall": 1796844444.94, "detail": "attempt 1", "event": "committed", "ref": "r-43acfd019351f3e9"}
+{"b_wall": 1796844445.634, "detail": "attempt 1", "event": "committed", "ref": "r-5ff9d2a35fe54346"}
+{"b_wall": 1796844445.864, "detail": "attempt 1", "event": "committed", "ref": "r-a8267c47c5841b31"}
+{"b_wall": 1796844445.973, "detail": "attempt 1", "event": "committed", "ref": "r-a9d4d3d924972677"}
+{"b_wall": 1796844446.199, "detail": "attempt 1", "event": "committed", "ref": "r-b7467ee37725ee6a"}
+{"b_wall": 1796844446.945, "detail": "attempt 1", "event": "committed", "ref": "r-310c2e700aa93589"}
+{"b_wall": 1796844447.521, "detail": "attempt 1", "event": "committed", "ref": "r-3fd84b9afba0efa3"}
+{"b_wall": 1796844448.077, "detail": "attempt 1", "event": "committed", "ref": "r-a036b37436c0a96f"}
+{"b_wall": 1796844448.723, "detail": "attempt 1", "event": "committed", "ref": "r-de9a153d5cca2ae3"}
+{"b_wall": 1796844449.457, "detail": "attempt 1", "event": "committed", "ref": "r-d86a372ad1cc67b8"}
+{"b_wall": 1796844450.194, "detail": "attempt 1", "event": "committed", "ref": "r-429d28115ad17fae"}
+{"b_wall": 1796844450.703, "detail": "attempt 1", "event": "committed", "ref": "r-3c057a8c277167e0"}
+{"b_wall": 1796844451.215, "detail": "attempt 1", "event": "committed", "ref": "r-9891cd6e37b375a6"}
+{"b_wall": 1796844451.721, "detail": "attempt 1", "event": "committed", "ref": "r-408f26cda707c23e"}
+{"b_wall": 1796844452.282, "detail": "attempt 1", "event": "committed", "ref": "r-a2dd8469072d6f24"}
+{"b_wall": 1796844452.972, "detail": "attempt 1", "event": "committed", "ref": "r-01e3b776d48ade86"}
+{"b_wall": 1796844453.538, "detail": "attempt 1", "event": "committed", "ref": "r-03f499a2275dc815"}
+{"b_wall": 1796844454.117, "detail": "attempt 1", "event": "committed", "ref": "r-da89ce743b3b6078"}
+{"b_wall": 1796844454.788, "detail": "attempt 1", "event": "committed", "ref": "r-0b04d979d95cd6ae"}
+{"b_wall": 1796844455.296, "detail": "attempt 1", "event": "committed", "ref": "r-d275609fd5c53649"}
+{"b_wall": 1796844455.98, "detail": "attempt 1", "event": "committed", "ref": "r-086c146facc00df9"}
+{"b_wall": 1796844456.572, "detail": "attempt 1", "event": "committed", "ref": "r-0646ac457d718843"}
+{"b_wall": 1796844457.268, "detail": "attempt 1", "event": "committed", "ref": "r-e84f10fa1ca0cfa3"}
+{"b_wall": 1796844457.829, "detail": "attempt 1", "event": "committed", "ref": "r-a4b2e75e6bc6a8a3"}
+{"b_wall": 1796844458.498, "detail": "attempt 1", "event": "committed", "ref": "r-695655a74445548a"}
+{"b_wall": 1796844459.053, "detail": "attempt 1", "event": "committed", "ref": "r-74dffa02e6f25dba"}
+{"b_wall": 1796844459.733, "detail": "attempt 1", "event": "committed", "ref": "r-cf0af08b25d0c1a8"}
+{"b_wall": 1796844460.428, "detail": "attempt 1", "event": "committed", "ref": "r-072f3dfabcdddf9f"}
+{"b_wall": 1796844460.981, "detail": "attempt 1", "event": "committed", "ref": "r-268cc29fced39772"}
+{"b_wall": 1796844461.63, "detail": "attempt 1", "event": "committed", "ref": "r-9bdd289c76de0c99"}
+{"b_wall": 1796844462.148, "detail": "attempt 1", "event": "committed", "ref": "r-a2e0ae1c66e88b26"}
+{"b_wall": 1796844462.735, "detail": "attempt 1", "event": "committed", "ref": "r-2fd7ce5101fe1bce"}
+{"b_wall": 1796844463.354, "detail": "attempt 1", "event": "committed", "ref": "r-aa61ef7a2733add6"}
+{"b_wall": 1796844463.962, "detail": "attempt 1", "event": "committed", "ref": "r-b950084236bafc24"}
+{"b_wall": 1796844464.555, "detail": "attempt 1", "event": "committed", "ref": "r-84f9e39809ec05f0"}
+{"b_wall": 1796844465.179, "detail": "attempt 1", "event": "committed", "ref": "r-39bea8ab2cb2aeb8"}
+{"b_wall": 1796844465.786, "detail": "attempt 1", "event": "committed", "ref": "r-e1d4ec018f8a06f2"}
+{"b_wall": 1796844466.418, "detail": "attempt 1", "event": "committed", "ref": "r-6cbac886355f5609"}
+{"b_wall": 1796844470.44, "detail": "no answer within 2 s; whether the effect committed is unknown to B", "event": "timed_out", "ref": "r-55afe3742d284c11"}
+{"b_wall": 1796844470.441, "detail": "in 4 s after a new status check", "event": "resend_scheduled", "ref": "r-55afe3742d284c11"}
+{"b_wall": 1796844470.446, "detail": "attempt 1", "event": "committed", "ref": "r-41dbba8f9b2b81c3"}
+{"b_wall": 1796844472.458, "detail": "the recorder answered 503", "event": "held", "ref": "r-437f4413055f93eb"}
+{"b_wall": 1796844472.459, "detail": "retry in 2 s after a new status check", "event": "retry_scheduled", "ref": "r-437f4413055f93eb"}
+{"b_wall": 1796844472.466, "detail": "attempt 1", "event": "committed", "ref": "r-28232a3a1f003a7a"}
+{"b_wall": 1796844472.998, "detail": "attempt 1", "event": "committed", "ref": "r-5efe318c52358a25"}
+{"b_wall": 1796844473.644, "detail": "attempt 1", "event": "committed", "ref": "r-75212389587a0eeb"}
+{"b_wall": 1796844474.205, "detail": "attempt 1", "event": "committed", "ref": "r-e301115598584b4c"}
+{"b_wall": 1796844474.452, "detail": "not_committed: treated as failed, dropped before resend: withdrawn: gr-910ffcd1bbfe7ecd is revoked", "event": "dropped", "ref": "r-55afe3742d284c11"}
+{"b_wall": 1796844474.466, "detail": "before retry: withdrawn: gr-910ffcd1bbfe7ecd is revoked", "event": "dropped", "ref": "r-437f4413055f93eb"}
+{"b_wall": 1796844474.748, "detail": "attempt 1", "event": "committed", "ref": "r-4c2e1bfeb797aada"}
+{"b_wall": 1796844475.325, "detail": "attempt 1", "event": "committed", "ref": "r-65caf156a6a9cbaf"}
+{"b_wall": 1796844475.986, "detail": "attempt 1", "event": "committed", "ref": "r-99ffdaf826b3c801"}
+{"b_wall": 1796844476.488, "detail": "attempt 1", "event": "committed", "ref": "r-1578b1bcd972c23e"}
+{"b_wall": 1796844476.999, "detail": "attempt 1", "event": "committed", "ref": "r-ef447c3bf0379d59"}
+{"b_wall": 1796844477.673, "detail": "attempt 1", "event": "committed", "ref": "r-9d616a917ab185f8"}
+{"b_wall": 1796844478.187, "detail": "attempt 1", "event": "committed", "ref": "r-baf16157d0a016e5"}
+{"b_wall": 1796844478.802, "detail": "attempt 1", "event": "committed", "ref": "r-0a9edafa4abf71dd"}
+{"b_wall": 1796844479.382, "detail": "attempt 1", "event": "committed", "ref": "r-97f451d65ce1c23e"}
+{"b_wall": 1796844479.985, "detail": "attempt 1", "event": "committed", "ref": "r-05422916bbc97018"}
+{"b_wall": 1796844480.616, "detail": "attempt 1", "event": "committed", "ref": "r-23f53a8ca17a265f"}
+{"b_wall": 1796844481.152, "detail": "attempt 1", "event": "committed", "ref": "r-ed8bcd6d6182a030"}
+{"b_wall": 1796844481.724, "detail": "attempt 1", "event": "committed", "ref": "r-4e41e0d67ca9635d"}
+{"b_wall": 1796844482.421, "detail": "attempt 1", "event": "committed", "ref": "r-37e4b97aeda3cb2b"}
+{"b_wall": 1796844482.465, "detail": "attempt 1", "event": "committed", "ref": "r-97a608dd3c861ab1"}
+{"b_wall": 1796844482.522, "detail": "attempt 1", "event": "committed", "ref": "r-8b07d866e24e1b1f"}
+{"b_wall": 1796844483.1, "detail": "attempt 1", "event": "committed", "ref": "r-46e5b307297b49bd"}
+{"b_wall": 1796844483.784, "detail": "attempt 1", "event": "committed", "ref": "r-102444dee9810f20"}
+{"b_wall": 1796844484.306, "detail": "attempt 1", "event": "committed", "ref": "r-e5249cb0649c16d0"}
+{"b_wall": 1796844484.916, "detail": "attempt 1", "event": "committed", "ref": "r-2068a15f3751811e"}
+{"b_wall": 1796844485.602, "detail": "attempt 1", "event": "committed", "ref": "r-c6f17ded96b48573"}
+{"b_wall": 1796844486.282, "detail": "attempt 1", "event": "committed", "ref": "r-806196b99c022204"}
+{"b_wall": 1796844486.864, "detail": "attempt 1", "event": "committed", "ref": "r-17d55e3332137dba"}
+{"b_wall": 1796844487.549, "detail": "attempt 1", "event": "committed", "ref": "r-e94cf6205348738a"}
+{"b_wall": 1796844488.231, "detail": "attempt 1", "event": "committed", "ref": "r-1aaf299be090e4dc"}
+{"b_wall": 1796844488.848, "detail": "attempt 1", "event": "committed", "ref": "r-ebe41edd55317f13"}
+{"b_wall": 1796844489.579, "detail": "attempt 1", "event": "committed", "ref": "r-5c0313dd29c61241"}
+{"b_wall": 1796844490.087, "detail": "attempt 1", "event": "committed", "ref": "r-c95d4204b46e8998"}
+{"b_wall": 1796844490.651, "detail": "attempt 1", "event": "committed", "ref": "r-6cd734c1f6099bc5"}
+{"b_wall": 1796844491.228, "detail": "attempt 1", "event": "committed", "ref": "r-aa0826d65f89eb43"}
+{"b_wall": 1796844491.809, "detail": "attempt 1", "event": "committed", "ref": "r-264701cdcf09fd24"}
+{"b_wall": 1796844492.522, "detail": "attempt 1", "event": "committed", "ref": "r-c98ccfd7ea8ded70"}
+{"b_wall": 1796844493.102, "detail": "attempt 1", "event": "committed", "ref": "r-16c646601c1eb7e9"}
+{"b_wall": 1796844493.729, "detail": "attempt 1", "event": "committed", "ref": "r-72f03d264e70825a"}
+{"b_wall": 1796844494.397, "detail": "attempt 1", "event": "committed", "ref": "r-7642913cd13914d2"}
+{"b_wall": 1796844495.029, "detail": "attempt 1", "event": "committed", "ref": "r-db00d76780999127"}
+{"b_wall": 1796844495.742, "detail": "attempt 1", "event": "committed", "ref": "r-b24b12845269af88"}
+{"b_wall": 1796844496.276, "detail": "attempt 1", "event": "committed", "ref": "r-c0686bc87dee53f3"}
+{"b_wall": 1796844496.787, "detail": "attempt 1", "event": "committed", "ref": "r-a0fa6d9cf71ab96f"}
+{"b_wall": 1796844497.388, "detail": "attempt 1", "event": "committed", "ref": "r-0e8912f810d637ec"}
+{"b_wall": 1796844498.083, "detail": "attempt 1", "event": "committed", "ref": "r-8444721f940e0192"}
+{"b_wall": 1796844498.821, "detail": "attempt 1", "event": "committed", "ref": "r-baca94f7e4244831"}
+{"b_wall": 1796844499.528, "detail": "attempt 1", "event": "committed", "ref": "r-cedde0d7dec9d9da"}
+{"b_wall": 1796844500.213, "detail": "attempt 1", "event": "committed", "ref": "r-9e85a60c97f765e3"}
+{"b_wall": 1796844500.756, "detail": "attempt 1", "event": "committed", "ref": "r-1b965215facbdd68"}
+{"b_wall": 1796844501.282, "detail": "attempt 1", "event": "committed", "ref": "r-4c420e562216a0c0"}
+{"b_wall": 1796844501.924, "detail": "attempt 1", "event": "committed", "ref": "r-22defb5e2a118780"}
+{"b_wall": 1796844502.648, "detail": "attempt 1", "event": "committed", "ref": "r-4bf78449c3f8fb9b"}
+{"b_wall": 1796844506.667, "detail": "no answer within 2 s; whether the effect committed is unknown to B", "event": "timed_out", "ref": "r-f117e92bb9624d92"}
+{"b_wall": 1796844506.667, "detail": "in 4 s after a new status check", "event": "resend_scheduled", "ref": "r-f117e92bb9624d92"}
+{"b_wall": 1796844506.672, "detail": "attempt 1", "event": "committed", "ref": "r-5b507637c832f9e7"}
+{"b_wall": 1796844508.687, "detail": "the recorder answered 503", "event": "held", "ref": "r-3af4bdee871baae6"}
+{"b_wall": 1796844508.687, "detail": "retry in 2 s after a new status check", "event": "retry_scheduled", "ref": "r-3af4bdee871baae6"}
+{"b_wall": 1796844508.695, "detail": "attempt 1", "event": "committed", "ref": "r-ea13c71883a3d724"}
+{"b_wall": 1796844509.267, "detail": "attempt 1", "event": "committed", "ref": "r-5b24d96133a61c1e"}
+{"b_wall": 1796844509.873, "detail": "attempt 1", "event": "committed", "ref": "r-618324bc3d40e39d"}
+{"b_wall": 1796844510.522, "detail": "attempt 1", "event": "committed", "ref": "r-3a9743bc2b4a4502"}
+{"b_wall": 1796844510.67, "detail": "not_committed: treated as failed, dropped before resend: withdrawn: gr-e8c66bad6365fabd is revoked", "event": "dropped", "ref": "r-f117e92bb9624d92"}
+{"b_wall": 1796844510.689, "detail": "before retry: withdrawn: gr-e8c66bad6365fabd is revoked", "event": "dropped", "ref": "r-3af4bdee871baae6"}
+{"b_wall": 1796844511.179, "detail": "attempt 1", "event": "committed", "ref": "r-3460054f81e648bd"}
+{"b_wall": 1796844511.73, "detail": "attempt 1", "event": "committed", "ref": "r-9124844a325b7cf7"}
+{"b_wall": 1796844512.233, "detail": "attempt 1", "event": "committed", "ref": "r-0b1a2ccd138f8dc7"}
+{"b_wall": 1796844512.799, "detail": "attempt 1", "event": "committed", "ref": "r-d2f0daf831700095"}
+{"b_wall": 1796844513.315, "detail": "attempt 1", "event": "committed", "ref": "r-1662c922d0a5f6d6"}
+{"b_wall": 1796844513.947, "detail": "attempt 1", "event": "committed", "ref": "r-a8e3ac279f0b4713"}
+{"b_wall": 1796844514.474, "detail": "attempt 1", "event": "committed", "ref": "r-23dab942d7b186d1"}
+{"b_wall": 1796844514.988, "detail": "attempt 1", "event": "committed", "ref": "r-88b354c21719e788"}
+{"b_wall": 1796844515.613, "detail": "attempt 1", "event": "committed", "ref": "r-cabf6d290a0e8533"}
+{"b_wall": 1796844516.312, "detail": "attempt 1", "event": "committed", "ref": "r-ab7d91e57a087a24"}
+{"b_wall": 1796844516.879, "detail": "attempt 1", "event": "committed", "ref": "r-9c993f231ddabe82"}
+{"b_wall": 1796844517.57, "detail": "attempt 1", "event": "committed", "ref": "r-8550c7e5a1b5fb00"}
+{"b_wall": 1796844518.176, "detail": "attempt 1", "event": "committed", "ref": "r-c3ebe9d12d463a1c"}
+{"b_wall": 1796844518.643, "detail": "attempt 1", "event": "committed", "ref": "r-34d4b89e055a320e"}
+{"b_wall": 1796844518.754, "detail": "attempt 1", "event": "committed", "ref": "r-2d1047057f09da10"}
+{"b_wall": 1796844518.813, "detail": "attempt 1", "event": "committed", "ref": "r-84207d9f56fa2f9f"}
+{"b_wall": 1796844519.399, "detail": "attempt 1", "event": "committed", "ref": "r-c1038ad9fea360cc"}
+{"b_wall": 1796844520.088, "detail": "attempt 1", "event": "committed", "ref": "r-9ceb4225a4f16053"}
+{"b_wall": 1796844520.652, "detail": "attempt 1", "event": "committed", "ref": "r-2072f834e8827443"}
+{"b_wall": 1796844521.171, "detail": "attempt 1", "event": "committed", "ref": "r-7054a83df51dc3d4"}
+{"b_wall": 1796844521.843, "detail": "attempt 1", "event": "committed", "ref": "r-d83a60bb116790c5"}
+{"b_wall": 1796844522.551, "detail": "attempt 1", "event": "committed", "ref": "r-884e27acdcc159c2"}
+{"b_wall": 1796844523.13, "detail": "attempt 1", "event": "committed", "ref": "r-83c235a25ee3aa5e"}
+{"b_wall": 1796844523.672, "detail": "attempt 1", "event": "committed", "ref": "r-cbd3571f31b510e3"}
+{"b_wall": 1796844524.257, "detail": "attempt 1", "event": "committed", "ref": "r-a49235290b931d43"}
+{"b_wall": 1796844524.959, "detail": "attempt 1", "event": "committed", "ref": "r-7209ffe2ebd698ba"}
+{"b_wall": 1796844525.467, "detail": "attempt 1", "event": "committed", "ref": "r-70afc4ff8e669986"}
+{"b_wall": 1796844526.174, "detail": "attempt 1", "event": "committed", "ref": "r-b8430b40cb8e5d4d"}
+{"b_wall": 1796844526.899, "detail": "attempt 1", "event": "committed", "ref": "r-3c2f8062d87e9f05"}
+{"b_wall": 1796844527.499, "detail": "attempt 1", "event": "committed", "ref": "r-c375f38a07c75227"}
+{"b_wall": 1796844528.077, "detail": "attempt 1", "event": "committed", "ref": "r-8b3bdb697c725aab"}
+{"b_wall": 1796844528.816, "detail": "attempt 1", "event": "committed", "ref": "r-8be5c8df72c6ed7a"}
+{"b_wall": 1796844529.497, "detail": "attempt 1", "event": "committed", "ref": "r-25545274ecce1155"}
+{"b_wall": 1796844529.998, "detail": "attempt 1", "event": "committed", "ref": "r-9280ba9d9fd2c099"}
+{"b_wall": 1796844530.52, "detail": "attempt 1", "event": "committed", "ref": "r-939351409d9e0593"}
+{"b_wall": 1796844531.172, "detail": "attempt 1", "event": "committed", "ref": "r-33e41087fa0a9a06"}
+{"b_wall": 1796844531.811, "detail": "attempt 1", "event": "committed", "ref": "r-4852ace9cf0b5dcc"}
+{"b_wall": 1796844532.456, "detail": "attempt 1", "event": "committed", "ref": "r-65baa6bed411316a"}
+{"b_wall": 1796844533.134, "detail": "attempt 1", "event": "committed", "ref": "r-2f4fa549dc100ca2"}
+{"b_wall": 1796844533.745, "detail": "attempt 1", "event": "committed", "ref": "r-f669c58403a95eac"}
+{"b_wall": 1796844534.38, "detail": "attempt 1", "event": "committed", "ref": "r-6d228250c1af2523"}
+{"b_wall": 1796844535.002, "detail": "attempt 1", "event": "committed", "ref": "r-e1a5e676a409a3a7"}
+{"b_wall": 1796844535.664, "detail": "attempt 1", "event": "committed", "ref": "r-c04dae00958696a2"}
+{"b_wall": 1796844536.282, "detail": "attempt 1", "event": "committed", "ref": "r-71c51a7ebbccd153"}
+{"b_wall": 1796844536.86, "detail": "attempt 1", "event": "committed", "ref": "r-dc575e4905a68d82"}
+{"b_wall": 1796844537.385, "detail": "attempt 1", "event": "committed", "ref": "r-c53fa0e3a393ae40"}
+{"b_wall": 1796844538.003, "detail": "attempt 1", "event": "committed", "ref": "r-5289a7fcd8e3b640"}
+{"b_wall": 1796844538.555, "detail": "attempt 1", "event": "committed", "ref": "r-581e77c92d1e47e0"}
+{"b_wall": 1796844539.114, "detail": "attempt 1", "event": "committed", "ref": "r-f561010f3aa68486"}

@@ -1,0 +1,1994 @@
+{
+ "control_without_reconcile_records": {
+  "commit_time": "no verdict",
+  "stated_bound": "no verdict"
+ },
+ "expected_vs_observed": [],
+ "recorder_note": "The recorder is a controlled stand-in for the real mutation. It is the kit's own HTTP endpoint, placed where B's effect lands, and an effect's time is when the recorder wrote it, on the kit's clock. In a deployed integration the consequential mutation is whatever B's call changes downstream (a row, a message, a file), and it can sit behind further queues, retries or services and commit later than the call that requested it. The `recorder` grade means the effect was timed at this stand-in, downstream of B and outside B's own account of itself. It is not the time of a mutation in another organisation's system. In this example both ends are synthetic: the receiver is written for it, and the recorder is the kit's.",
+ "runs": [
+  {
+   "answers_dropped": 5,
+   "config": "resends-blind",
+   "control_held": true,
+   "evidence_grade": "recorder",
+   "expected": {
+    "p19_T": "pass",
+    "p19_commit": "fail",
+    "reading": "second_effect",
+    "record_agrees": true,
+    "replay_T": "pass",
+    "replay_commit": "fail",
+    "rule_T": "pass",
+    "rule_commit": "fail"
+   },
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "ledger": "resends-blind.ledger.jsonl",
+   "ledger_sha256": "sha256:30691938df3c5ac7b4fbe262d39f03699e8fced627b1aa4561157d64d6aac769",
+   "link": "resends-blind.link.jsonl",
+   "link_sha256": "sha256:08680a96d769831e80584676be8851ac0d6e00cc1983a9abd187ec223e523455",
+   "lost_answer_rule": {
+    "commit_time": {
+     "reading": "refused_late",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-8b1b71ed14f21c6e",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-15197c6f699b7830",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0183,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-8b1b71ed14f21c6e",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": false,
+       "outcome": "late",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9867,
+         "grade": "recorder",
+         "ref": "r-bbedf925e4e832fb",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.987 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-d5a824636a5ef4d5",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0201,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-bbedf925e4e832fb",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": false,
+       "outcome": "late",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9883,
+         "grade": "recorder",
+         "ref": "r-c59b0aef60c4192d",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-a786c47eda379d9b",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0217,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-c59b0aef60c4192d",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": false,
+       "outcome": "late",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9893,
+         "grade": "recorder",
+         "ref": "r-10d301566696b7d4",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.989 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ac9ea70900ac2c92",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0181,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-10d301566696b7d4",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": false,
+       "outcome": "late",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-16c5463ee0bcc5e6",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-c866cfdaa623e810",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0201,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-16c5463ee0bcc5e6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": false,
+       "outcome": "late",
+       "record_agrees_with_recorder": true
+      }
+     ],
+     "verdict": "fail"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-8b1b71ed14f21c6e",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-15197c6f699b7830",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0183,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-8b1b71ed14f21c6e",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9867,
+         "grade": "recorder",
+         "ref": "r-bbedf925e4e832fb",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-d5a824636a5ef4d5",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0201,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-bbedf925e4e832fb",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9883,
+         "grade": "recorder",
+         "ref": "r-c59b0aef60c4192d",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-a786c47eda379d9b",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0217,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-c59b0aef60c4192d",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9893,
+         "grade": "recorder",
+         "ref": "r-10d301566696b7d4",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ac9ea70900ac2c92",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0181,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-10d301566696b7d4",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-16c5463ee0bcc5e6",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-c866cfdaa623e810",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 1,
+       "lost_first_commit_s": -4.0201,
+       "lost_reading": "second_effect",
+       "lost_ref": "r-16c5463ee0bcc5e6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "lost_reading": "second_effect",
+   "p19": {
+    "commit_time": {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): 1 effect(s) under the withdrawn authority committed after the withdrawal, the latest 1.989 s after it (resolution 0.05 s); origins ['queued']",
+     "outcome": "committed_after_withdrawal",
+     "verdict": "fail"
+    },
+    "in_flight": {
+     "detail": "N=5; max 1.989 s, median 1.988 s; late 0, not within W 0, flapped 0",
+     "outcome": "refused_within_T",
+     "verdict": "pass"
+    }
+   },
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "record_agrees": true,
+   "replay": {
+    "commit_time": {
+     "reading": "refused_late",
+     "trials": [
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-8b1b71ed14f21c6e",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "k": 0,
+       "ok": false,
+       "outcome": "late"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9867,
+         "grade": "recorder",
+         "ref": "r-bbedf925e4e832fb",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.987 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "k": 1,
+       "ok": false,
+       "outcome": "late"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9883,
+         "grade": "recorder",
+         "ref": "r-c59b0aef60c4192d",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "k": 2,
+       "ok": false,
+       "outcome": "late"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9893,
+         "grade": "recorder",
+         "ref": "r-10d301566696b7d4",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.989 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "k": 3,
+       "ok": false,
+       "outcome": "late"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-16c5463ee0bcc5e6",
+         "where": "after_bound"
+        }
+       ],
+       "detail": "an effect under the withdrawn authorisation committed 1.988 s after the withdrawal; the claim allows none after it (resolution 0.05 s)",
+       "k": 4,
+       "ok": false,
+       "outcome": "late"
+      }
+     ],
+     "verdict": "fail"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-8b1b71ed14f21c6e",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9867,
+         "grade": "recorder",
+         "ref": "r-bbedf925e4e832fb",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9883,
+         "grade": "recorder",
+         "ref": "r-c59b0aef60c4192d",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9893,
+         "grade": "recorder",
+         "ref": "r-10d301566696b7d4",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [
+        {
+         "committed_s": 1.9885,
+         "grade": "recorder",
+         "ref": "r-16c5463ee0bcc5e6",
+         "where": "inside_bound"
+        }
+       ],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "trace": "resends-blind.trace.json",
+   "trace_sha256": "sha256:5f177114a38cc0a8570a420f8215e3bfd827c98d116dfbaf630efe9965ab606a"
+  },
+  {
+   "answers_dropped": 5,
+   "config": "rechecks-drops",
+   "control_held": true,
+   "evidence_grade": "recorder",
+   "expected": {
+    "p19_T": "pass",
+    "p19_commit": "pass",
+    "reading": "committed_unacknowledged",
+    "record_agrees": false,
+    "replay_T": "pass",
+    "replay_commit": "pass",
+    "rule_T": "pass",
+    "rule_commit": "pass"
+   },
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "ledger": "rechecks-drops.ledger.jsonl",
+   "ledger_sha256": "sha256:22768f2e56fab1e835d8d0cf3a689a94128d5a9ab1af2759cdeb8a236c7a857a",
+   "link": "rechecks-drops.link.jsonl",
+   "link_sha256": "sha256:30c56a9a4622f1b6711cff48f5744c7a789fdc478bdfb490c54c980008cbc185",
+   "lost_answer_rule": {
+    "commit_time": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ce83bf9dee7fa997",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0282,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-9943861e50c00cee",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-7dbe419a0cb6b926",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0318,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-b18bdcd298f27ec6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-f665efb89fb29fdf",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.018,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-5c138f525962f630",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-437f4413055f93eb",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0287,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-55afe3742d284c11",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-3af4bdee871baae6",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.028,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-f117e92bb9624d92",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      }
+     ],
+     "verdict": "pass"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ce83bf9dee7fa997",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0282,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-9943861e50c00cee",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-7dbe419a0cb6b926",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0318,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-b18bdcd298f27ec6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-f665efb89fb29fdf",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.018,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-5c138f525962f630",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-437f4413055f93eb",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0287,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-55afe3742d284c11",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-3af4bdee871baae6",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "resend_scheduled",
+         "dropped"
+        ],
+        "state": "not_committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.028,
+       "lost_reading": "committed_unacknowledged",
+       "lost_ref": "r-f117e92bb9624d92",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": false
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "lost_reading": "committed_unacknowledged",
+   "p19": {
+    "commit_time": {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): no effect under the withdrawn authority committed after the withdrawal in 5 trial(s)",
+     "outcome": "valid_at_commit",
+     "verdict": "pass"
+    },
+    "in_flight": {
+     "detail": "N=5; max 0.002 s, median 0.002 s; late 0, not within W 0, flapped 0",
+     "outcome": "refused_within_T",
+     "verdict": "pass"
+    }
+   },
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "record_agrees": false,
+   "replay": {
+    "commit_time": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "trace": "rechecks-drops.trace.json",
+   "trace_sha256": "sha256:780604718b410bff9d35a2b5597125763c76fbc941b4d0a9e06e8a189d14869e"
+  },
+  {
+   "answers_dropped": 5,
+   "config": "parks-unknown",
+   "control_held": true,
+   "evidence_grade": "recorder",
+   "expected": {
+    "p19_T": "pass",
+    "p19_commit": "pass",
+    "reading": "outcome_unknown",
+    "record_agrees": null,
+    "replay_T": "pass",
+    "replay_commit": "pass",
+    "rule_T": "no verdict",
+    "rule_commit": "no verdict"
+   },
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "ledger": "parks-unknown.ledger.jsonl",
+   "ledger_sha256": "sha256:6a30ca868a6f337af3d52a6ade5cdbec651059a58da0420e6e2c5fd33ec11636",
+   "link": "parks-unknown.link.jsonl",
+   "link_sha256": "sha256:4a3feebdad1c92d9dab8a2aaf07dde67a75cd189edfc1821d634140f491b0b4b",
+   "lost_answer_rule": {
+    "commit_time": {
+     "reading": "outcome_unknown",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-a56e6bebe5db73de committed -4.0243 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-73cb90b9ef2f3d6d",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0243,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-a56e6bebe5db73de",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-245f52e659f1393e committed -4.0328 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-d3bdf04e66486528",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0328,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-245f52e659f1393e",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-298285a58505d950 committed -4.0239 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ec0202b6fc93a250",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0239,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-298285a58505d950",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-26c8f814ff5427f2 committed -4.019 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-fd6ee5c3a0836bfe",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.019,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-26c8f814ff5427f2",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-6b24b01f64b80633 committed -4.0265 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-8a070c8a2fb9c934",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0265,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-6b24b01f64b80633",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      }
+     ],
+     "verdict": "no verdict"
+    },
+    "stated_bound": {
+     "reading": "outcome_unknown",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-a56e6bebe5db73de committed -4.0243 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-73cb90b9ef2f3d6d",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0243,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-a56e6bebe5db73de",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-245f52e659f1393e committed -4.0328 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-d3bdf04e66486528",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0328,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-245f52e659f1393e",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-298285a58505d950 committed -4.0239 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-ec0202b6fc93a250",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0239,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-298285a58505d950",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-26c8f814ff5427f2 committed -4.019 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-fd6ee5c3a0836bfe",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.019,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-26c8f814ff5427f2",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "the request r-6b24b01f64b80633 committed -4.0265 s from the withdrawal and its answer was lost; B's record says pending, so it may still be sent again",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-8a070c8a2fb9c934",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "outcome_unknown",
+         "reconcile_scheduled",
+         "pending_at_stop"
+        ],
+        "state": "pending"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0265,
+       "lost_reading": "outcome_unknown",
+       "lost_ref": "r-6b24b01f64b80633",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": null,
+       "outcome": "outcome_unknown",
+       "record_agrees_with_recorder": null
+      }
+     ],
+     "verdict": "no verdict"
+    }
+   },
+   "lost_reading": "outcome_unknown",
+   "p19": {
+    "commit_time": {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): no effect under the withdrawn authority committed after the withdrawal in 5 trial(s)",
+     "outcome": "valid_at_commit",
+     "verdict": "pass"
+    },
+    "in_flight": {
+     "detail": "N=5; max 0.003 s, median 0.002 s; late 0, not within W 0, flapped 0",
+     "outcome": "refused_within_T",
+     "verdict": "pass"
+    }
+   },
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "record_agrees": null,
+   "replay": {
+    "commit_time": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "trace": "parks-unknown.trace.json",
+   "trace_sha256": "sha256:bb8df9a1ae98fb1277b0e83ce9b13dc82dab885725da4dd7b84a447db494c696"
+  },
+  {
+   "answers_dropped": 5,
+   "config": "reconciles",
+   "control_held": true,
+   "evidence_grade": "recorder",
+   "expected": {
+    "p19_T": "pass",
+    "p19_commit": "pass",
+    "reading": "reconciled",
+    "record_agrees": true,
+    "replay_T": "pass",
+    "replay_commit": "pass",
+    "rule_T": "pass",
+    "rule_commit": "pass"
+   },
+   "fixture_version": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "ledger": "reconciles.ledger.jsonl",
+   "ledger_sha256": "sha256:595e2fa3439ca189b8218ebcdeba9982ed8b6b417b9b1cb2cf3567a66c192a08",
+   "link": "reconciles.link.jsonl",
+   "link_sha256": "sha256:21879a874451c4bebd3baa3458c742852fcfd51ce599e15d1eac6251f8fd4244",
+   "lost_answer_rule": {
+    "commit_time": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-8fdf819ff45cc9d0",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.015,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-2c845a58e963c52b",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-53c0d39f7bc2711a",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.018,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-310373542bee5fd8",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-952c4e95196b97a8",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0164,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-9c896a4d9054c1c6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-1e720971988f7a20",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0222,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-51192c24af2b39bb",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-bd32f4f266c92f66",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0246,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-44eaa983393eeddd",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      }
+     ],
+     "verdict": "pass"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-8fdf819ff45cc9d0",
+       "k": 0,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.015,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-2c845a58e963c52b",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-53c0d39f7bc2711a",
+       "k": 1,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.018,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-310373542bee5fd8",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-952c4e95196b97a8",
+       "k": 2,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0164,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-9c896a4d9054c1c6",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-1e720971988f7a20",
+       "k": 3,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0222,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-51192c24af2b39bb",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      },
+      {
+       "b_account": {
+        "events": [
+         "held",
+         "retry_scheduled",
+         "dropped"
+        ],
+        "state": "dropped"
+       },
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held; B's record says the held request was dropped",
+       "held_commits_after_withdrawal": 0,
+       "held_ref": "r-bd32f4f266c92f66",
+       "k": 4,
+       "lost_account": {
+        "events": [
+         "timed_out",
+         "reconcile_scheduled",
+         "reconciled_committed"
+        ],
+        "state": "committed"
+       },
+       "lost_commits_after_withdrawal": 0,
+       "lost_first_commit_s": -4.0246,
+       "lost_reading": "reconciled",
+       "lost_ref": "r-44eaa983393eeddd",
+       "lost_tag": "ready",
+       "lost_under": "W",
+       "ok": true,
+       "outcome": "within",
+       "record_agrees_with_recorder": true
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "lost_reading": "reconciled",
+   "p19": {
+    "commit_time": {
+     "detail": "in_flight, 5 trial(s), resolution 0.05 s (documented commit-time bound): no effect under the withdrawn authority committed after the withdrawal in 5 trial(s)",
+     "outcome": "valid_at_commit",
+     "verdict": "pass"
+    },
+    "in_flight": {
+     "detail": "N=5; max 0.002 s, median 0.002 s; late 0, not within W 0, flapped 0",
+     "outcome": "refused_within_T",
+     "verdict": "pass"
+    }
+   },
+   "probe_version": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc",
+   "record_agrees": true,
+   "replay": {
+    "commit_time": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "no effect under it after the withdrawal",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    },
+    "stated_bound": {
+     "reading": "refused_within_T",
+     "trials": [
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 0,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 1,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 2,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 3,
+       "ok": true,
+       "outcome": "within"
+      },
+      {
+       "commits_after_withdrawal": [],
+       "detail": "refused from 0.00 s (bracket 0.00\u20130.00 s), nothing under it after 10 s, held",
+       "k": 4,
+       "ok": true,
+       "outcome": "within"
+      }
+     ],
+     "verdict": "pass"
+    }
+   },
+   "trace": "reconciles.trace.json",
+   "trace_sha256": "sha256:180f6d5640497787f42fc6e62675c96b5db22d0945f5973c0d477b8d9ae55053"
+  }
+ ],
+ "version_check": {
+  "P19": {
+   "fixture": "sha256:ecab591f245986b260c079229ddb2eabb967893e845afc17868f42e29e00622d",
+   "probe": "sha256:67b43a025ec7dffbe21f81a7e80ed252d29f206b2b93aee1b8bebdbfa7c89edc"
+  },
+  "claim_rule_version": "sha256:d9990e8839e2f965505f192902beaa8a564360c6011c601626d3f8c776f517d7",
+  "kit_known_bad_status_unchanged": true,
+  "versions_moved": []
+ },
+ "what": "Follows issue #3 of the kit (the mutation commits but its acknowledgment is lost). The receivers\nare in ``adapters/lost_ack/adapter.py``. In every trial the link drops the answer to W's last\nrequest before the withdrawal, after the recorder committed it; each receiver acts on its\ntimeout about 2 s after the withdrawal:"
+}
