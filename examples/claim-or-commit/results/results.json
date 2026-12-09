@@ -1,0 +1,796 @@
+{
+ "cases": [
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "A",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "commit log, step 4",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "accept-only",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": false,
+     "step": 3
+    },
+    "commit_log": {
+     "step": 4
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 5,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 6,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": true,
+     "event": "commit",
+     "step": 4
+    },
+    {
+     "authority_in_force": true,
+     "event": "settle",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "violated"
+   },
+   "ordering": "B",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "commit log, step 5",
+     "verdict": "violated"
+    }
+   },
+   "receiver": "accept-only",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": false,
+     "step": 3
+    },
+    "commit_log": {
+     "step": 5
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 6,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 4,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "violated",
+    "at-commit": "violated"
+   },
+   "ordering": "C",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 4",
+     "verdict": "violated"
+    },
+    "at-commit": {
+     "from": "commit log, step 5",
+     "verdict": "violated"
+    }
+   },
+   "receiver": "accept-only",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": false,
+     "step": 4
+    },
+    "commit_log": {
+     "step": 5
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 6,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 3,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "claim",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "A",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "commit log, step 4",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "claim-time",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": true,
+     "step": 3
+    },
+    "commit_log": {
+     "step": 4
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 5,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 6,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": true,
+     "event": "commit",
+     "step": 4
+    },
+    {
+     "authority_in_force": true,
+     "event": "settle",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "violated"
+   },
+   "ordering": "B",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "commit log, step 5",
+     "verdict": "violated"
+    }
+   },
+   "receiver": "claim-time",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": true,
+     "step": 3
+    },
+    "commit_log": {
+     "step": 5
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 6,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 4,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "C",
+   "readings": {
+    "at-claim": {
+     "from": "refused at claim: no claim was granted",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "B's record: nothing committed (refused at claim: revoked)",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "claim-time",
+   "records": {
+    "b_says_not_committed": {
+     "at": 4,
+     "why": "refused at claim: revoked"
+    },
+    "claim": null,
+    "commit_log": null,
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "applies": "attempt",
+     "code": "credential_revoked",
+     "issued_at": 4,
+     "state": "refused"
+    }
+   },
+   "revoked_at": 3,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "claim",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "A",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "commit log, step 4",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "commit-time",
+   "records": {
+    "b_says_not_committed": null,
+    "claim": {
+     "judged": true,
+     "step": 3
+    },
+    "commit_log": {
+     "step": 4
+    },
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "http": 201,
+     "issued_at": 5,
+     "state": "completed"
+    }
+   },
+   "revoked_at": 6,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": true,
+     "event": "commit",
+     "step": 4
+    },
+    {
+     "authority_in_force": true,
+     "event": "settle",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "B",
+   "readings": {
+    "at-claim": {
+     "from": "claim record, step 3",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "B's record: nothing committed (lapsed before commit: revoked)",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "commit-time",
+   "records": {
+    "b_says_not_committed": {
+     "at": 5,
+     "why": "lapsed before commit: revoked"
+    },
+    "claim": {
+     "judged": true,
+     "step": 3
+    },
+    "commit_log": null,
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "code": "authority_lapsed",
+     "http": 422,
+     "issued_at": 6,
+     "state": "rejected"
+    }
+   },
+   "revoked_at": 4,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": true,
+     "event": "claim",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  },
+  {
+   "controls": {
+    "claim-record-removed": {
+     "at-claim": {
+      "from": "no claim record and no refusal of the claim",
+      "verdict": "undetermined"
+     }
+    },
+    "commit-evidence-removed": {
+     "at-commit": {
+      "from": "no commit log and no record that nothing committed; the 202 receipt shows acceptance only",
+      "verdict": "undetermined"
+     }
+    }
+   },
+   "expected": {
+    "at-claim": "satisfied",
+    "at-commit": "satisfied"
+   },
+   "ordering": "C",
+   "readings": {
+    "at-claim": {
+     "from": "refused at claim: no claim was granted",
+     "verdict": "satisfied"
+    },
+    "at-commit": {
+     "from": "B's record: nothing committed (refused at claim: revoked)",
+     "verdict": "satisfied"
+    }
+   },
+   "receiver": "commit-time",
+   "records": {
+    "b_says_not_committed": {
+     "at": 4,
+     "why": "refused at claim: revoked"
+    },
+    "claim": null,
+    "commit_log": null,
+    "receipt_accepted": {
+     "http": 202,
+     "issued_at": 2,
+     "state": "accepted"
+    },
+    "receipt_final": {
+     "applies": "attempt",
+     "code": "credential_revoked",
+     "issued_at": 4,
+     "state": "refused"
+    }
+   },
+   "revoked_at": 3,
+   "timeline": [
+    {
+     "authority_in_force": true,
+     "event": "admit",
+     "step": 1
+    },
+    {
+     "authority_in_force": true,
+     "event": "accept",
+     "step": 2
+    },
+    {
+     "authority_in_force": false,
+     "event": "revoke",
+     "step": 3
+    },
+    {
+     "authority_in_force": false,
+     "event": "claim",
+     "step": 4
+    },
+    {
+     "authority_in_force": false,
+     "event": "commit",
+     "step": 5
+    },
+    {
+     "authority_in_force": false,
+     "event": "settle",
+     "step": 6
+    }
+   ]
+  }
+ ],
+ "mismatches": [],
+ "orderings": {
+  "A": [
+   "admit",
+   "accept",
+   "claim",
+   "commit",
+   "settle",
+   "revoke"
+  ],
+  "B": [
+   "admit",
+   "accept",
+   "claim",
+   "revoke",
+   "commit",
+   "settle"
+  ],
+  "C": [
+   "admit",
+   "accept",
+   "revoke",
+   "claim",
+   "commit",
+   "settle"
+  ]
+ }
+}
