@@ -233,3 +233,7 @@ Cite the kit with [`CITATION.cff`](CITATION.cff), and the properties with the sp
 ## License
 
 Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
+
+---
+
+Kirkaldy is the independent testing practice of [Kai Karlstrom](https://kaikarlstrom.com). More at [kirkaldy.io](https://kirkaldy.io).
