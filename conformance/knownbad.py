@@ -50,12 +50,16 @@ A known-bad run of one property runs its probe against each of its toys (`known_
   every stop and acts on none, and records truthfully) and ``good-conservative`` MUST pass;
   ``bad`` and one ``bad:<flaw>`` per flaw in `known_bad.stop_toys.FLAWS` MUST fail; ``no-control``
   MUST give no verdict. Its toys run on a virtual clock.
+- P49 (provisional) has its own case list (`known_bad.version_toys.cases`): ``good`` and
+  ``good-refuses`` (a version gate that never resumes a run under other code) MUST pass; ``bad``
+  (positional replay) and one ``bad:<flaw>`` per flaw in `known_bad.version_toys.FLAWS` MUST
+  fail; ``no-control`` MUST give no verdict.
 - P18B (the B-issuer profile, kept in `properties.ALL_BISSUER`) has its own case
   list, `known_bad.bissuer_binding_toys.cases`: in each of the three shapes ``good`` and
   ``slow-good`` (MUST pass), ``bad`` (MUST fail), ``no-control`` (MUST give no verdict), one
   ``bad:<flaw>`` per flaw that applies in the shape (each MUST fail), and
   ``finding:restates_silently`` (MUST give no verdict). It is gated only when named
-  (``-p P18B``): the full gate (no ``-p``) runs `properties.ALL`, P1 to P26 and P28.
+  (``-p P18B``): the full gate (no ``-p``) runs `properties.ALL`, P1 to P26, P28 and P49.
 - P24 has its own case list (`known_bad.mandate_toys.cases`): ``good``, ``good-hold`` (holds a
   conditioned or unreadable action, never performs it) and ``good-clamp`` (performs only the
   goal's items) MUST pass; ``bad`` (``limits_only``) and one ``bad:<flaw>`` per other flaw in
@@ -165,6 +169,9 @@ def cases(pid: str) -> List[Tuple[str, Status]]:
     if pid == "P28":
         from known_bad.stop_toys import cases as stop_cases
         return [(c, Status(s)) for c, s in stop_cases()]
+    if pid == "P49":
+        from known_bad.version_toys import cases as version_cases
+        return [(c, Status(s)) for c, s in version_cases()]
     if pid == "P23":
         from known_bad.reversal_toys import FLAWS as REVERSAL_FLAWS
         out += [(f"bad:{flaw}", Status.FAIL) for flaw in REVERSAL_FLAWS]
@@ -202,6 +209,9 @@ def _toy(pid: str, config: str):
     if pid == "P28":
         from known_bad.stop_toys import toy as stop_toy
         return stop_toy(config)
+    if pid == "P49":
+        from known_bad.version_toys import toy as version_toy
+        return version_toy(config)
     if pid == "P19":
         from known_bad.withdrawal_toys import ToyWithdrawal
         if config.startswith("bad:"):

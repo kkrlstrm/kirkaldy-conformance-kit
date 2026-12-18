@@ -101,6 +101,19 @@ def _register_x13_toys() -> None:
     toys.TOYS.setdefault("P28", _stop)
 
 
+
+def _register_p49_toys() -> None:
+    """P49's toys (`known_bad.version_toys`), registered here for the same reason as P28's."""
+    from known_bad import toys
+
+    def _version(config: str):
+        from known_bad.version_toys import toy
+        return toy(config)
+
+    toys.TOYS.setdefault("P49", _version)
+
+
+_register_p49_toys()
 _register_x1x5_toys()
 _register_x9_toys()
 _register_x2_toys()

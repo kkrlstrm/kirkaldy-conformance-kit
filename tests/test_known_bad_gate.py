@@ -44,7 +44,7 @@ def _edit(monkeypatch, path_fragment):
 def test_record_runs_every_toy_of_every_property_and_appends_one_record_each(tmp_path, capsys):
     assert runner.main(["known-bad", "--record"]) == 0
     recs = _records(tmp_path)
-    assert [r["property_id"] for r in recs] == [f"P{i}" for i in range(1, 27)] + ["P28"]
+    assert [r["property_id"] for r in recs] == [f"P{i}" for i in range(1, 27)] + ["P28", "P49"]
     for r in recs:
         assert r["schema"] == "kirkaldy.known-bad/0.1" and r["ok"] is True, r
         assert (r["probe_version"], r["fixture_version"]) == knownbad.current_versions(

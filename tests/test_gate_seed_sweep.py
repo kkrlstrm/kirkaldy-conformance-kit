@@ -44,6 +44,7 @@ SEEDS_PER_PROPERTY = {
     "P18B": 50,
     "P20": 50, "P21": 50,                      # about ten minutes per seed each
     "P22": 24,
+    "P49": 3,                                  # deterministic toys: repeats only
 }
 """Seeds per property: 50 for every seeded property but P19 (30) and P22 (24), whose counts are
 kept from the first sweep. P20 and P21 take minutes a seed; about 50 are asked for before a

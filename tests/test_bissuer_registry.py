@@ -18,7 +18,7 @@ def _results(tmp_path, monkeypatch):
     monkeypatch.setattr("conformance.evidence.RESULTS", tmp_path)
 
 
-BUILT = [f"P{i}" for i in range(1, 27)] + ["P28"]
+BUILT = [f"P{i}" for i in range(1, 27)] + ["P28", "P49"]
 
 
 def test_all_is_exactly_p1_to_p26_and_p28():
